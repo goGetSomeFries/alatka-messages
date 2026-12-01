@@ -11,7 +11,6 @@ import com.alatka.messages.core.holder.Bitmap;
  */
 public class BitmapSubdomainMessageBuilder extends MessageBuilder {
 
-    // 递归调用场景下 ThreadLocal 会被覆盖，可优化为 ThreadLocal<Deque<Bitmap>>
     private final ThreadLocal<Bitmap> bitmap = new ThreadLocal<>();
 
     public BitmapSubdomainMessageBuilder(MessageDefinition definition) {
