@@ -53,8 +53,10 @@ public class BytesUtil {
 
     public static byte[] hexToBytes(String hexStr) {
         int length = hexStr.length();
+        // TODO 正常情况下不会出现 hex 字符串长度是奇数的场景，忘了这段逻辑当时的目的，再观察后续删除
         if (length % 2 != 0) {
             hexStr = "0" + hexStr;
+            length = length + 1;
         }
 
         String result = hexStr;
