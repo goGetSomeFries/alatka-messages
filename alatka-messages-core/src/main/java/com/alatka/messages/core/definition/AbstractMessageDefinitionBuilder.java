@@ -77,6 +77,7 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
 
     @Override
     public void refresh() {
+        MessageDefinitionContext.getInstance().clear();
         this.build();
     }
 
