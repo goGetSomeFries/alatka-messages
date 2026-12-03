@@ -7,10 +7,7 @@ import com.alatka.messages.core.holder.MessageHolder;
 import com.alatka.messages.core.message.BitmapSubdomainMessageBuilder;
 import com.alatka.messages.core.message.MessageBuilder;
 import com.alatka.messages.core.util.BytesUtil;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 @Disabled
 public class MessageVisaXmlTest {
@@ -20,25 +17,21 @@ public class MessageVisaXmlTest {
         new IsoXmlMessageDefinitionBuilder("messages").build();
     }
 
-    private void doTest(String hex) {
-        String key = "iso:visa:common:payload";
-        MessageHolder holder = MessageBuilder.init(key).unpack(hex);
+    private void doTest(String hex, String identity) {
+        MessageHolder holder = MessageBuilder.init(identity).unpack(hex);
         System.out.println(holder);
-        byte[] pack = MessageBuilder.init(key).pack(holder);
+        byte[] pack = MessageBuilder.init(identity).pack(holder);
         Assertions.assertEquals(BytesUtil.bytesToHex(pack), hex.toUpperCase());
 
-        MessageHolder holder1 = MessageBuilder.init(key).unpack(pack);
+        MessageHolder holder1 = MessageBuilder.init(identity).unpack(pack);
         Assertions.assertEquals(holder1, holder);
     }
 
     @Test
+    @DisplayName("F63")
     public void test01() {
-        this.doTest("F0F1F0F0000000000000000209E00000000010002000");
-    }
-
-    @Test
-    public void test02() {
-        this.doTest("F0F1F0F0000000000000000217E08000100020003000F1F2F3F3F4404040404040404040");
+        String hex = "0100000000000000000224F580000002012000009001C6D3C1C7F0F0F100001234FFFFFFFFFFFFFFFFFFFFFF";
+        this.doTest(hex, "iso:visa:common:payload");
     }
 
     @Test

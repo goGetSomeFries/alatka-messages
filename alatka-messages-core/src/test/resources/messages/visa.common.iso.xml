@@ -2,25 +2,25 @@
 <alatka-messages xmlns="http://messages.alatka.com"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                  xsi:schemaLocation="http://messages.alatka.com alatka-messages.xsd">
-    <message type="iso" group="visa" code="common" remark="visa 8583报文" charset="UTF-8" enabled="false">
+    <message type="iso" group="visa" code="common" remark="visa 8583报文" charset="UTF-8">
         <header>
             <field domainNo="1" name="messageLength" fixed="true" length="1" remark="报文长度" className="Integer" parseType="BINARY"/>
             <field domainNo="2" name="f2" fixed="true" length="1" remark="Header Flag and Format" className="String" parseType="BINARY"/>
-            <field domainNo="3" name="f3" fixed="true" length="1" remark="Text Format" className="String"/>
-            <field domainNo="4" name="f4" fixed="true" length="2" remark="Total Message Length" className="String"/>
-            <field domainNo="5" name="f5" fixed="true" length="2" remark="Destination Station ID" className="String"/>
-            <field domainNo="6" name="f6" fixed="true" length="2" remark="Source Station ID" className="String"/>
-            <field domainNo="7" name="f7" fixed="true" length="1" remark="Round-Trip Control Information" className="String"/>
-            <field domainNo="8" name="f8" fixed="true" length="2" remark="V.I.P. Flags" className="String"/>
-            <field domainNo="9" name="f9" fixed="true" length="2" remark="Message Status Flags" className="String"/>
-            <field domainNo="10" name="f10" fixed="true" length="1" remark="Batch Number" className="String"/>
-            <field domainNo="11" name="f11" fixed="true" length="2" remark="Reserved" className="String"/>
-            <field domainNo="12" name="f12" fixed="true" length="1" remark="User Information" className="String"/>
+            <field domainNo="3" name="f3" fixed="true" length="1" remark="Text Format" className="String" parseType="BINARY"/>
+            <field domainNo="4" name="f4" fixed="true" length="2" remark="Total Message Length" className="Integer" parseType="BINARY"/>
+            <field domainNo="5" name="f5" fixed="true" length="3" remark="Destination Station ID" className="String" parseType="BINARY"/>
+            <field domainNo="6" name="f6" fixed="true" length="3" remark="Source Station ID" className="String" parseType="BINARY"/>
+            <field domainNo="7" name="f7" fixed="true" length="1" remark="Round-Trip Control Information" className="String" parseType="BINARY"/>
+            <field domainNo="8" name="f8" fixed="true" length="2" remark="V.I.P. Flags" className="String" parseType="BINARY"/>
+            <field domainNo="9" name="f9" fixed="true" length="3" remark="Message Status Flags" className="Bytes"/>
+            <field domainNo="10" name="f10" fixed="true" length="1" remark="Batch Number" className="String" parseType="BINARY"/>
+            <field domainNo="11" name="f11" fixed="true" length="3" remark="Reserved" className="String" parseType="BINARY"/>
+            <field domainNo="12" name="f12" fixed="true" length="1" remark="User Information" className="String" parseType="BINARY"/>
             <field domainNo="13" name="f13" fixed="true" length="2" remark="Bitmap" className="BitMap" parseType="BINARY" pattern="13"/>
             <field domainNo="14" name="f14" fixed="true" length="2" remark="Bitmap, Reject Data Group" className="Integer" parseType="BCD"/>
         </header>
         <payload>
-            <field domainNo="0" name="messageType" fixed="true" length="4" remark="Message Type Identifier" className="String" parseType="BCD"/>
+            <field domainNo="0" name="messageType" fixed="true" length="2" remark="Message Type Identifier" className="String" parseType="BCD"/>
             <field domainNo="1" name="bitMap" fixed="false" length="16" remark="Bitmap" className="BitMap" parseType="BINARY"/>
             <field domainNo="2" name="pan" fixed="false" length="1" maxLength="10" remark="Primary Account Number" className="String" parseType="BCD" lenParseType="BINARY"/>
             <field domainNo="3" name="processingCode" fixed="true" length="3" remark="Processing Code" className="String" parseType="BCD"/>
@@ -73,7 +73,7 @@
             <!-- 56 -->
 <!--            <field domainNo="56" name="iccData" fixed="false" length="1" maxLength="255" remark=" Customer Related Data" existSubdomain="true" subdomainType="" lenParseType="BINARY"/>-->
             <field domainNo="59" name="natnlPntSevGeoData" fixed="false" length="1" maxLength="14" remark="National Point-of-Service Geographic Data" className="String" lenParseType="BINARY" parseType="EBCDIC"/>
-            <field domainNo="60" name="addnlPosInfo" fixed="false" length="1" maxLength="6" remark="Additional POS Information" parseType="BCD"/>
+            <field domainNo="60" name="addnlPosInfo" fixed="false" length="1" maxLength="6" remark="Additional POS Information" parseType="BCD" status="CLOSE"/>
             <field domainNo="61" name="otherAmts" fixed="false" length="1" maxLength="12" remark="Other Amounts" existSubdomain="true" subdomainType="FIXED"/>
             <!-- 62 -->
 <!--            <field domainNo="62" name="" fixed="false" length="1" maxLength="255" remark="Custom Payment Service Fields" existSubdomain="true" subdomainType="BITMAP"/>-->
@@ -242,7 +242,7 @@
             <field domainNo="1" name="f63f1" fixed="true" length="2" remark="Network Identification Code" className="String" parseType="BCD"/>
             <field domainNo="2" name="f63f2" fixed="true" length="2" remark="Time (Preauth Time Limit)" className="String" parseType="BCD"/>
             <field domainNo="3" name="f63f3" fixed="true" length="2" remark="Message Reason Code" className="String" parseType="BCD"/>
-            <field domainNo="4" name="f63f4" fixed="true" length="2" remark="STIP/Switch Reason Code" className="String" parseType="EBCDIC"/>
+            <field domainNo="4" name="f63f4" fixed="true" length="2" remark="STIP/Switch Reason Code" className="String" parseType="BCD"/>
             <field domainNo="6" name="f63f6" fixed="true" length="7" remark="Chargeback Reduction/BASE II Flags" className="String" parseType="EBCDIC"/>
             <field domainNo="8" name="f63f8" fixed="true" length="4" remark="Visa Acquirer's Business ID" className="String" parseType="BCD"/>
             <field domainNo="9" name="f63f9" fixed="true" length="14" remark="Fraud Data" existSubdomain="true" subdomainType="FIXED"/>
