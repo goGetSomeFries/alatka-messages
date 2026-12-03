@@ -34,6 +34,7 @@
 
 | alatka-messages | alatka-dependencies     | alatka                  |
 |-----------------|-------------------------|-------------------------|
+| 3.20.0          | 1.89.0                  | 1.89.0                  |
 | 3.19.0          | 1.88.0                  | 1.88.0                  |
 | 3.18.0          | 1.87.0                  | 1.87.0                  |
 | 3.17.0          | 1.86.0                  | 1.86.0                  |
@@ -80,11 +81,13 @@
 | 0.1.1           | 0.1.1                   | 0.1.1                   |
 | 0.1.0           | 0.1.0                   | 0.1.0                   |
 
-`alatka-messages`、`alatka-dependencies`、`alatka`相关制品已上传至阿里云仓库，如需下载可进行如下配置：:point_right: [maven引入相关依赖](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
+`alatka-messages`、`alatka-dependencies`、`alatka`相关制品已上传至阿里云仓库，如需下载可进行如下配置：[ :point_right: maven引入相关依赖](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
 
 ### [ :point_right: 访问wiki查看更多教程](https://gitee.com/asuka2001/alatka-messages/wikis)
 
 ### [ :point_right: 点击我一键快速试用](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%B8%80%E3%80%81%E4%B8%80%E9%94%AE%E8%AF%95%E7%94%A8)
+
+### [ :point_right: 性能测试情况](https://gitee.com/asuka2001/alatka-messages/wikis/%E5%85%AB%E3%80%81%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95)
 
 ### github地址
 

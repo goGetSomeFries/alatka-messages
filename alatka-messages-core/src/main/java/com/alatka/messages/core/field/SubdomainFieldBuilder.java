@@ -44,7 +44,7 @@ public abstract class SubdomainFieldBuilder<T> extends AbstractFieldBuilder<T> {
     protected T toObjectWithNone(byte[] bytes, FieldDefinition fieldDefinition) {
         Map<String, MessageDefinition> map = fieldDefinition.getMessageDefinitionMap();
         if (map.isEmpty()) {
-            throw new RuntimeException(fieldDefinition + "未配置子域");
+            throw new IllegalArgumentException(fieldDefinition + "未配置子域");
         }
         return this.unpack(bytes, fieldDefinition, map);
     }
