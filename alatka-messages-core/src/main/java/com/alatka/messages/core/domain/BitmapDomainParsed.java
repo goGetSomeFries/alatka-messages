@@ -2,8 +2,8 @@ package com.alatka.messages.core.domain;
 
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
+import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -35,12 +35,12 @@ public class BitmapDomainParsed extends AbstractDomainParsed {
     @Override
     public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         int offset = this.calculateOffset(bytes, new AtomicInteger(counter.intValue()), counter.intValue());
-        return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(offset));
+        return BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(offset));
     }
 
     private int calculateOffset(byte[] bytes, AtomicInteger counter, int startOffset) {
-        byte[] flag = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(8));
-        if ((flag[0] & 0x80) == 0) {
+        byte[] flag = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(8));
+        if ((flag[0] & 0x80) == 0) { // 是否应该考虑异常 bitmap 的情况？
             return counter.addAndGet(-startOffset);
         }
         return this.calculateOffset(bytes, counter, startOffset);

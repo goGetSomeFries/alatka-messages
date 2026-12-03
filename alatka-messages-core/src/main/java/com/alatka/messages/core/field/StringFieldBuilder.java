@@ -5,8 +5,6 @@ import com.alatka.messages.core.context.MessageDefinition;
 import com.alatka.messages.core.support.ExecutionContext;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
-
 /**
  * {@link String}类型报文域解析器
  *
@@ -63,8 +61,8 @@ public class StringFieldBuilder extends AbstractFieldBuilder<String> {
         }
 
         Integer lenLength = definition.getLength();
-        int length = BytesUtil.bytesToInt(Arrays.copyOfRange(bytes, 0, lenLength));
-        String value = BytesUtil.fromBCD(Arrays.copyOfRange(bytes, lenLength, bytes.length));
+        int length = BytesUtil.bytesToInt(BytesUtil.copyOfRange(bytes, 0, lenLength));
+        String value = BytesUtil.fromBCD(BytesUtil.copyOfRange(bytes, lenLength, bytes.length));
         String result = length == value.length() ? value : value.substring(value.length() - length);
         return this.postProcess(result);
     }

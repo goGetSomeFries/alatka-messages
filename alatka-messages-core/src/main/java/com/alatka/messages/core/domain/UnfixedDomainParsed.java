@@ -2,8 +2,8 @@ package com.alatka.messages.core.domain;
 
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
+import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -39,6 +39,6 @@ public class UnfixedDomainParsed extends AbstractDomainParsed {
         if (length < 0) {
             throw new IllegalArgumentException("域长度配置错误");
         }
-        return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
+        return BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
     }
 }

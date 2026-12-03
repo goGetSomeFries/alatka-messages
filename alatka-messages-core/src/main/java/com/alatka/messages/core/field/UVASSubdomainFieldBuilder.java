@@ -1,11 +1,10 @@
 package com.alatka.messages.core.field;
 
-import com.alatka.messages.core.holder.UsageSubdomain;
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
+import com.alatka.messages.core.holder.UsageSubdomain;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.Map;
 
 /**
@@ -44,9 +43,9 @@ public class UVASSubdomainFieldBuilder extends SubdomainFieldBuilder<UsageSubdom
 
     @Override
     protected UsageSubdomain<Object> unpack(byte[] bytes, FieldDefinition fieldDefinition, Map<String, MessageDefinition> usageMap) {
-        byte[] usageIdBytes = Arrays.copyOfRange(bytes, 0, USAGE_ID_LENGTH);
+        byte[] usageIdBytes = BytesUtil.copyOfRange(bytes, 0, USAGE_ID_LENGTH);
         String usageId = new String(usageIdBytes);
-        byte[] usageValueBytes = Arrays.copyOfRange(bytes, USAGE_ID_LENGTH, bytes.length);
+        byte[] usageValueBytes = BytesUtil.copyOfRange(bytes, USAGE_ID_LENGTH, bytes.length);
 
         if (USAGE_COMBINE_KEY.equals(usageId)) {
             return fieldBuilder1.unpack(usageValueBytes, fieldDefinition, usageMap);
