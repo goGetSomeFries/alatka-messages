@@ -48,7 +48,7 @@ public class Cups0810 {
     @IsoFieldMeta(domainNo = 42, fixed = true, length = 15, remark = "商户号")
     private String merchantId;
 
-    @IsoFieldMeta(domainNo = 60, length = 6, remark = "自定义域", fixed = true, existSubdomain = true, subdomainType = MessageDefinition.DomainType.FIXED)
+    @IsoFieldMeta(domainNo = 60, length = 8, remark = "自定义域", fixed = true, existSubdomain = true, subdomainType = MessageDefinition.DomainType.FIXED)
     private Field60 custom;
 
     @IsoFieldMeta(domainNo = 62, length = 5, remark = "终端信息/终端密钥", parseType = FieldDefinition.ParseType.BINARY, fixed = true)

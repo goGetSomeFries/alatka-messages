@@ -5,7 +5,6 @@ import com.alatka.messages.core.context.MessageDefinition;
 import com.alatka.messages.core.util.BytesUtil;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -27,14 +26,14 @@ public class TLVSubdomainMessageBuilder extends RebuildSubdomainMessageBuilder {
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
             int tagLength = (bytes[counter.get()] & 0x1F) == 0x1F ? 2 : 1;
-            byte[] tagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength));
+            byte[] tagBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength));
             String tag = BytesUtil.bytesToHex(tagBytes);
             list.add(tag);
 
             byte flagByte = bytes[counter.get()];
             byte[] lenBytes = (flagByte & 128) == 0 ?
-                    Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(1)) :
-                    Arrays.copyOfRange(bytes, counter.addAndGet(1), counter.addAndGet(flagByte & 127));
+                    BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(1)) :
+                    BytesUtil.copyOfRange(bytes, counter.addAndGet(1), counter.addAndGet(flagByte & 127));
 
             int valueLength = BytesUtil.bytesToInt(lenBytes);
             counter.addAndGet(valueLength);
