@@ -18,6 +18,7 @@ public class MessageHolderUtil {
         return (T) ClassUtil.getFieldValue(instance, name);
     }
 
+    @Deprecated
     public static <T> T getByDomainNo(MessageDefinition messageDefinition, Object instance, Integer domainNo) {
         if (instance instanceof MessageHolder) {
             return ((MessageHolder) instance).getByDomainNo(domainNo);

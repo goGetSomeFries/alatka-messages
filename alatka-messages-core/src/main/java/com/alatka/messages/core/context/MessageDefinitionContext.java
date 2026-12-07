@@ -82,12 +82,14 @@ public class MessageDefinitionContext {
         return this.fieldDefinitionsMap.get(definition);
     }
 
+    @Deprecated
     public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, Integer domainNo) {
         return this.fieldDefinitions(messageDefinition).stream()
                 .filter(definition -> domainNo.compareTo(definition.getDomainNo()) == 0)
                 .findFirst().orElse(null);
     }
 
+    @Deprecated
     public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, String fieldName) {
         return this.fieldDefinitions(messageDefinition).stream()
                 .filter(definition -> fieldName.equals(definition.getName()))
