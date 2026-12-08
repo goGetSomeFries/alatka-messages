@@ -94,14 +94,6 @@ public class MessageDefinitionContext {
                 .findFirst().orElse(null);
     }
 
-    /**
-     * 可能存在中间状态，不保证原子性
-     */
-    public void clear() {
-        this.messageDefinitionMap.clear();
-        this.fieldDefinitionsMap.clear();
-    }
-
     public static MessageDefinitionContext getInstance() {
         return Inner.INSTANCE;
     }
