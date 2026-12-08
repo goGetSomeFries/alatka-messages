@@ -6,7 +6,6 @@ import com.alatka.messages.core.message.DefaultMessageBuilder;
 import com.alatka.messages.core.message.MessageBuilder;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -32,7 +31,7 @@ public class PageSubdomainFieldBuilder extends SubdomainFieldBuilder<List<?>> {
         return IntStream.range(0, bytes.length / fieldDefinition.getLength())
                 .mapToObj(i -> {
                     byte[] elementBytes =
-                            Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
+                            BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
                     return messageBuilder.unpack(elementBytes);
                 })
                 .collect(Collectors.toList());
