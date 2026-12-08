@@ -2,8 +2,8 @@ package com.alatka.messages.core.domain;
 
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
+import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -33,6 +33,6 @@ public class FixedDomainParsed extends AbstractDomainParsed {
     @Override
     public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         Integer length = fieldDefinition.getLength();
-        return Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
+        return BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
     }
 }

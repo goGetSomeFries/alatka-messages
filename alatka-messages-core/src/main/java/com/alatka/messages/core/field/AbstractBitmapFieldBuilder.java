@@ -7,7 +7,6 @@ import com.alatka.messages.core.holder.MessageHolderUtil;
 import com.alatka.messages.core.support.ExecutionContext;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -74,7 +73,7 @@ public abstract class AbstractBitmapFieldBuilder extends AbstractFieldBuilder<Bi
         Map<String, String> map = new LinkedHashMap<>(bytes.length);
         for (int i = 0; i < bytes.length; i++) {
             String key = "F" + (i * 8 + offset + 1) + "~F" + (i * 8 + 8 + offset);
-            String val = BytesUtil.bytesToBinary(Arrays.copyOfRange(bytes, i, i + 1));
+            String val = BytesUtil.bytesToBinary(BytesUtil.copyOfRange(bytes, i, i + 1));
             map.put(key, val);
         }
         return map.entrySet().stream()

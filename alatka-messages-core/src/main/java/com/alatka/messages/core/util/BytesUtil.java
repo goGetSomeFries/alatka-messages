@@ -25,6 +25,13 @@ public class BytesUtil {
         return byteBuffer.array();
     }
 
+    public static byte[] copyOfRange(byte[] original, int from, int to) {
+        if (to > original.length) {
+            throw new IllegalArgumentException("Invalid bytes range: from=" + from + ", to=" + to + ", original.length=" + original.length);
+        }
+        return Arrays.copyOfRange(original, from, to);
+    }
+
     public static byte[] binaryToBytes(String binaryStr) {
         if (binaryStr.length() % 8 != 0) {
             String prefix = IntStream.range(0, 8 - binaryStr.length() % 8)
