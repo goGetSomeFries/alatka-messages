@@ -40,7 +40,7 @@ public class UnpackBenchmark {
         List<FileWrapper> list = FileUtil.getClasspathFilesContent("data/" + this.group, "." + kind + "1", FileUtil.class.getClassLoader());
         this.tuple = list.stream().map(fileWrapper -> {
             String message = new String(fileWrapper.getContent());
-            String identity = fileWrapper.getName().split("\\.")[1];
+            String identity = fileWrapper.getName().split("\\.")[1].replace("-", ":");
             MessageBuilder messageBuilder = MessageBuilder.init(identity);
             return new Tuple(message, messageBuilder);
         }).toArray(Tuple[]::new);
