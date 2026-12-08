@@ -1,9 +1,9 @@
 package com.alatka.messages.core.message;
 
 import com.alatka.messages.core.context.IsoFieldDefinition;
+import com.alatka.messages.core.util.BytesUtil;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -18,11 +18,11 @@ public abstract class FixedTLVSubdomainMessageBuilder extends RebuildSubdomainMe
         List<String> list = new ArrayList<>();
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
-            byte[] tagBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength()));
+            byte[] tagBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(tagLength()));
             String tag = buildTag(tagBytes);
             list.add(tag);
 
-            byte[] lenBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(lenLength()));
+            byte[] lenBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(lenLength()));
 
             int valueLength = buildLen(lenBytes);
             counter.addAndGet(valueLength);

@@ -6,7 +6,6 @@ import com.alatka.messages.core.holder.UsageSubdomain;
 import com.alatka.messages.core.message.*;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -38,9 +37,9 @@ public abstract class AbstractULVSubdomainFieldBuilder extends SubdomainFieldBui
         UsageSubdomain<Object> usageSubdomain = new UsageSubdomain<>();
         AtomicInteger counter = new AtomicInteger(0);
         while (counter.get() < bytes.length) {
-            byte[] usageIdBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(this.usageIdLength()));
-            byte[] usageLenBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(this.usageLenLength()));
-            byte[] usageValueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(this.usageLen(usageLenBytes)));
+            byte[] usageIdBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(this.usageIdLength()));
+            byte[] usageLenBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(this.usageLenLength()));
+            byte[] usageValueBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(this.usageLen(usageLenBytes)));
 
             String usageId = this.usageId(usageIdBytes);
 

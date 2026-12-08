@@ -5,7 +5,6 @@ import com.alatka.messages.core.context.IsoFieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -34,11 +33,11 @@ public abstract class LVDomainParsed extends AbstractDomainParsed {
 
     @Override
     public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
-        byte[] lengthBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
+        byte[] lengthBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(fieldDefinition.getLength()));
         int length = this.bytesToInt(lengthBytes, (IsoFieldDefinition) fieldDefinition);
         length = fieldDefinition.getParseType() != FieldDefinition.ParseType.BCD ? length :
                 length % 2 == 0 ? length / 2 : length / 2 + 1;
-        byte[] valueBytes = Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
+        byte[] valueBytes = BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(length));
 
         if (valueBytes.length > ((IsoFieldDefinition) fieldDefinition).getMaxLength()) {
             throw new IllegalArgumentException("fieldDefinition: " + fieldDefinition

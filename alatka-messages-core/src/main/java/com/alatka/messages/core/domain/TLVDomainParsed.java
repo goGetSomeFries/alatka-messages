@@ -5,7 +5,6 @@ import com.alatka.messages.core.context.IsoFieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
 import com.alatka.messages.core.util.BytesUtil;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -70,11 +69,11 @@ public class TLVDomainParsed extends AbstractDomainParsed {
 
         byte flagByte = bytes[counter.addAndGet(tagLength)];
         byte[] lenBytes = (flagByte & 128) == 0 ?
-                Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(1)) :
-                Arrays.copyOfRange(bytes, counter.addAndGet(1), counter.addAndGet(flagByte & 127));
+                BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(1)) :
+                BytesUtil.copyOfRange(bytes, counter.addAndGet(1), counter.addAndGet(flagByte & 127));
 
         int valueLength = BytesUtil.bytesToInt(lenBytes);
-        return valueLength == 0 ? new byte[0] : Arrays.copyOfRange(bytes, counter.get(), counter.addAndGet(valueLength));
+        return valueLength == 0 ? new byte[0] : BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(valueLength));
     }
 
 }
