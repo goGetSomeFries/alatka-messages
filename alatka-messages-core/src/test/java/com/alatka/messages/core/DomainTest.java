@@ -1,5 +1,6 @@
 package com.alatka.messages.core;
 
+import com.alatka.messages.core.definition.CompositeMessageDefinitionBuilder;
 import com.alatka.messages.core.definition.FixedYamlMessageDefinitionBuilder;
 import com.alatka.messages.core.definition.IsoYamlMessageDefinitionBuilder;
 import com.alatka.messages.core.holder.MessageHolder;
@@ -21,8 +22,10 @@ public class DomainTest {
 
     @BeforeAll
     public static void beforeAll() {
-        new IsoYamlMessageDefinitionBuilder("messages").build();
-        new FixedYamlMessageDefinitionBuilder("messages").build();
+        CompositeMessageDefinitionBuilder composite = new CompositeMessageDefinitionBuilder();
+        composite.addBuilder(new IsoYamlMessageDefinitionBuilder("messages"));
+        composite.addBuilder(new FixedYamlMessageDefinitionBuilder("messages"));
+        composite.build();
     }
 
     private void doTest(Object instance, String key) {

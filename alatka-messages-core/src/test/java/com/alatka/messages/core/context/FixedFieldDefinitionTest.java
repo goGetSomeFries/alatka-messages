@@ -4,15 +4,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collections;
-import java.util.Objects;
-
 public class FixedFieldDefinitionTest {
 
     @Test
     @DisplayName("toString()")
     void test01() {
-        FixedFieldDefinition definition = new FixedFieldDefinition ();
+        FixedFieldDefinition definition = new FixedFieldDefinition();
         definition.setDomainNo(1);
         definition.setName("test");
         definition.setLength(2);

@@ -1,5 +1,8 @@
 package com.alatka.messages.core.definition;
 
+import com.alatka.messages.core.context.MessageDefinitionContext;
+import com.alatka.messages.core.context.MessageDefinitionSnapshot;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,19 +13,23 @@ import java.util.List;
  */
 public class CompositeMessageDefinitionBuilder implements MessageDefinitionBuilder {
 
-    private final List<MessageDefinitionBuilder> builders = new ArrayList<>();
+    private final List<AbstractMessageDefinitionBuilder<?, ?>> builders = new ArrayList<>();
 
     @Override
-    public void build() {
-        this.builders.forEach(MessageDefinitionBuilder::build);
+    public synchronized void build() {
+        MessageDefinitionSnapshot snapshot = this.builders.stream()
+                .map(AbstractMessageDefinitionBuilder::buildSnapshot)
+                .reduce(MessageDefinitionSnapshot::merge)
+                .orElseThrow(() -> new IllegalStateException("No builder found"));
+        MessageDefinitionContext.getInstance().setSnapshot(snapshot);
     }
 
     @Override
-    public void refresh() {
-        this.builders.forEach(MessageDefinitionBuilder::refresh);
+    public synchronized void refresh() {
+        this.build();
     }
 
-    public void addBuilder(MessageDefinitionBuilder builder) {
+    public void addBuilder(AbstractMessageDefinitionBuilder<?, ?> builder) {
         this.builders.add(builder);
     }
 }

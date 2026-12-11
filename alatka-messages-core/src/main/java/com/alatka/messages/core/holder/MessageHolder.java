@@ -50,20 +50,18 @@ public class MessageHolder {
     public MessageHolder copyOf(String identity) {
         MessageHolder copy = newInstance(identity);
         // TODO validate
-        Map<FieldDefinition, Object> copyMap = this.valueMap.entrySet().stream()
-                .collect(LinkedHashMap::new, (map, entry) -> map.put(entry.getKey(), entry.getValue()), LinkedHashMap::putAll);
-        copy.valueMap.putAll(copyMap);
+        copy.valueMap.putAll(this.valueMap);
         return copy;
     }
 
     public MessageHolder put(String name, Object value) {
-        FieldDefinition definition = MessageDefinitionContext.getInstance().fieldDefinition(this.messageDefinition, name);
+        FieldDefinition definition = this.getFieldDefinitionByName(name);
         this.put(definition, value);
         return this;
     }
 
     public MessageHolder put(Integer domainNo, Object value) {
-        FieldDefinition definition = MessageDefinitionContext.getInstance().fieldDefinition(this.messageDefinition, domainNo);
+        FieldDefinition definition = this.getFieldDefinitionByDomainNo(domainNo);
         this.put(definition, value);
         return this;
     }
@@ -77,13 +75,27 @@ public class MessageHolder {
     }
 
     public <T> T getByName(String name) {
-        FieldDefinition definition = MessageDefinitionContext.getInstance().fieldDefinition(this.messageDefinition, name);
-        return definition == null ? null : (T) this.valueMap.get(definition);
+        FieldDefinition definition = this.getFieldDefinitionByName(name);
+        return (T) this.valueMap.get(definition);
     }
 
     public <T> T getByDomainNo(Integer domainNo) {
-        FieldDefinition definition = MessageDefinitionContext.getInstance().fieldDefinition(this.messageDefinition, domainNo);
-        return definition == null ? null : (T) this.valueMap.get(definition);
+        FieldDefinition definition = this.getFieldDefinitionByDomainNo(domainNo);
+        return (T) this.valueMap.get(definition);
+    }
+
+    private FieldDefinition getFieldDefinitionByName(String name) {
+        return this.valueMap.keySet().stream()
+                .filter(fieldDefinition -> name.equals(fieldDefinition.getName()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("name [" + name + "] not exist"));
+    }
+
+    private FieldDefinition getFieldDefinitionByDomainNo(Integer domainNo) {
+        return this.valueMap.keySet().stream()
+                .filter(definition -> domainNo.compareTo(definition.getDomainNo()) == 0)
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("domain [" + domainNo + "] not exist"));
     }
 
     public static MessageHolder fromPojo(Object object) {

@@ -1,49 +1,90 @@
 package com.alatka.messages.core.context;
 
-import com.alatka.messages.core.annotation.MessageMeta;
+import com.alatka.messages.core.support.Constant;
 
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Collectors;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * 报文/报文域定义Context
+ * 报文/报文域定义 Context，维护 {@link MessageDefinitionSnapshot}，保证其原子发布（写一致）及使用一致性（读一致）。<br>
+ * 配置在线刷新默认保证写一致性（refresh() 同步调用实现），但不保证读写一致性；如需在线刷新读写一致性，需要做一下配置：<br>
+ * 1. {@link Constant#REFRESH_CONSISTENCY_ENABLED} 设置为 true（默认 false）<br>
+ * 2. 解析报文处理结束时调用{@link #clear()}方法
+ * <pre>
+ *     try {
+ *         MessageHolder messageHolder = messageBuilder.unpack(hex);
+ *         // 其他操作...
+ *         byte[] bytes = messageBuilder.pack(messageHolder);
+ *         // 其他操作...
+ *     } finally {
+ *         MessageDefinitionContext.getInstance().clear();
+ *     }
+ * </pre>
  *
  * @author ybliu
  */
 public class MessageDefinitionContext {
 
-    /**
-     * {@link MessageDefinition} context
-     */
-    private final Map<String, MessageDefinition> messageDefinitionMap = new ConcurrentHashMap<>();
+    private final AtomicReference<SnapshotHolder> holderRef = new AtomicReference<>(new SnapshotHolder(null, null));
 
-    /**
-     * {@link FieldDefinition} context
-     */
-    private final Map<MessageDefinition, List<FieldDefinition>> fieldDefinitionsMap = new ConcurrentHashMap<>();
+    private final ThreadLocal<MessageDefinitionSnapshot> threadLocal = new ThreadLocal<>();
+
+    private final boolean refreshConsistencyEnabled = Boolean.getBoolean(Constant.REFRESH_CONSISTENCY_ENABLED);
 
     private MessageDefinitionContext() {
     }
 
-    public void messageDefinition(String identity, MessageDefinition definition) {
-        this.messageDefinitionMap.put(identity, definition);
+    /**
+     * 原子发布 {@link MessageDefinitionSnapshot}
+     */
+    public void setSnapshot(MessageDefinitionSnapshot snapshot) {
+        holderRef.updateAndGet(old -> new SnapshotHolder(snapshot, old.current));
+    }
+
+    /**
+     * 使用 {@link ThreadLocal} 定义 {@link MessageDefinitionSnapshot} 的生命周期为当前线程，写一致性内部实现
+     */
+    public MessageDefinitionSnapshot getSnapshot() {
+        if (refreshConsistencyEnabled) {
+            if (threadLocal.get() == null) {
+                threadLocal.set(holderRef.get().current);
+            }
+            return threadLocal.get();
+        }
+        return holderRef.get().current;
+    }
+
+    public void clear() {
+        if (refreshConsistencyEnabled) {
+            this.threadLocal.remove();
+        }
+    }
+
+    /**
+     * 版本切换，用于发布异常时的回退场景
+     */
+    public void toggle() {
+        holderRef.updateAndGet(old -> {
+            if (old.previous == null) {
+                throw new IllegalStateException("不存在可回退的规则版本");
+            }
+            return new SnapshotHolder(old.previous, old.current);
+        });
+    }
+
+    private class SnapshotHolder {
+
+        private final MessageDefinitionSnapshot current;
+        private final MessageDefinitionSnapshot previous;
+
+        private SnapshotHolder(MessageDefinitionSnapshot current, MessageDefinitionSnapshot previous) {
+            this.current = current;
+            this.previous = previous;
+        }
     }
 
     public MessageDefinition messageDefinition(Class<?> clazz) {
-        if (!clazz.isAnnotationPresent(MessageMeta.class)) {
-            throw new IllegalArgumentException("class: '" + clazz + "' is not annotation by '@MessageMeta'");
-        }
-        MessageMeta annotation = clazz.getAnnotation(MessageMeta.class);
-        MessageDefinition definition = new MessageDefinition();
-        definition.setType(annotation.type());
-        definition.setGroup(annotation.group());
-        definition.setCode(annotation.code());
-        definition.setKind(annotation.kind());
-        definition.setDomain(annotation.domain());
-        definition.setUsage(annotation.usage());
-        return messageDefinition(definition);
+        return this.getSnapshot().messageDefinition(clazz);
     }
 
     public MessageDefinition messageDefinition(MessageDefinition condition) {
@@ -51,47 +92,11 @@ public class MessageDefinitionContext {
     }
 
     public MessageDefinition messageDefinition(String identity) {
-        return this.messageDefinitionMap.get(identity);
-    }
-
-    public List<MessageDefinition> childrenMessageDefinitions(MessageDefinition messageDefinition, FieldDefinition fieldDefinition) {
-        MessageDefinition condition = messageDefinition.copy();
-        condition.setKind(MessageDefinition.Kind.subPayload);
-        String domain = messageDefinition.getKind() == MessageDefinition.Kind.subPayload ?
-                messageDefinition.getDomain()
-                        .concat(messageDefinition.getUsage().isEmpty() ? "" : "$".concat(messageDefinition.getUsage()))
-                        .concat("_F").concat(fieldDefinition.getDomainNo().toString()) :
-                "F".concat(fieldDefinition.getDomainNo().toString());
-        condition.setDomain(domain);
-        condition.setUsage("");
-
-        return this.messageDefinitionMap.values().stream()
-                .filter(md -> md.getType() == condition.getType()
-                        && md.getGroup().equals(condition.getGroup())
-                        && md.getCode().equals(condition.getCode())
-                        && md.getKind() == condition.getKind()
-                        && md.getDomain().equals(condition.getDomain()))
-                .collect(Collectors.toList());
-    }
-
-    public void fieldDefinitions(MessageDefinition definition, List<FieldDefinition> list) {
-        this.fieldDefinitionsMap.put(definition, list);
+        return this.getSnapshot().messageDefinition(identity);
     }
 
     public List<FieldDefinition> fieldDefinitions(MessageDefinition definition) {
-        return this.fieldDefinitionsMap.get(definition);
-    }
-
-    public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, Integer domainNo) {
-        return this.fieldDefinitions(messageDefinition).stream()
-                .filter(definition -> domainNo.compareTo(definition.getDomainNo()) == 0)
-                .findFirst().orElse(null);
-    }
-
-    public FieldDefinition fieldDefinition(MessageDefinition messageDefinition, String fieldName) {
-        return this.fieldDefinitions(messageDefinition).stream()
-                .filter(definition -> fieldName.equals(definition.getName()))
-                .findFirst().orElse(null);
+        return this.getSnapshot().fieldDefinitions(definition);
     }
 
     public static MessageDefinitionContext getInstance() {

@@ -24,7 +24,7 @@ public class PageSubdomainFieldBuilderTest {
 
     @BeforeAll
     public static void beforeAll() {
-        new FixedYamlMessageDefinitionBuilder("").build();
+        new FixedYamlMessageDefinitionBuilder("messages/").build();
     }
 
     @Test

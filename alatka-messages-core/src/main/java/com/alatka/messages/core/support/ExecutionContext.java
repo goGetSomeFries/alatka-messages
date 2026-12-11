@@ -45,7 +45,7 @@ public class ExecutionContext {
         return stack.isEmpty() ? null : stack.peek();
     }
 
-    private static class Wrapper {
+    private class Wrapper {
 
         private final Object messageHolder;
         private final MessageDefinition messageDefinition;

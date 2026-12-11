@@ -2,7 +2,6 @@ package com.alatka.messages.core.definition;
 
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
-import com.alatka.messages.core.context.MessageDefinitionContext;
 import com.alatka.messages.core.support.FileWrapper;
 import com.alatka.messages.core.util.FileUtil;
 import com.alatka.messages.core.util.JsonUtil;
@@ -56,8 +55,7 @@ public abstract class FileMessageDefinitionBuilder<S extends FieldDefinition> ex
             fieldDefinition.setParseType(parseType);
         }
         if (fieldDefinition.getExistSubdomain()) {
-            List<MessageDefinition> list = MessageDefinitionContext.getInstance()
-                    .childrenMessageDefinitions(definition, fieldDefinition);
+            List<MessageDefinition> list = this.snapshot.childrenMessageDefinitions(definition, fieldDefinition);
             Map<String, MessageDefinition> messageDefinitionMap =
                     list.stream().collect(Collectors.toMap(d ->
                             d.getUsage().isEmpty() ? FieldDefinition.SUBFIELD_KEY_DEFAULT : d.getUsage(), Function.identity()));
