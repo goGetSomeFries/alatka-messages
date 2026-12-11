@@ -11,7 +11,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
 import java.util.Collections;
 import java.util.Map;
 
@@ -21,7 +20,7 @@ public class TLV2SubdomainFieldBuilderTest {
 
     @BeforeAll
     public static void beforeAll() {
-        new IsoYamlMessageDefinitionBuilder("").build();
+        new IsoYamlMessageDefinitionBuilder("messages").build();
     }
 
     @Test
