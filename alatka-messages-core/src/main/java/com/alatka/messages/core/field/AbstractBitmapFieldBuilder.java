@@ -3,7 +3,7 @@ package com.alatka.messages.core.field;
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinitionContext;
 import com.alatka.messages.core.holder.Bitmap;
-import com.alatka.messages.core.holder.MessageHolderUtil;
+import com.alatka.messages.core.holder.MessageValueAccessor;
 import com.alatka.messages.core.support.ExecutionContext;
 import com.alatka.messages.core.util.BytesUtil;
 
@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public abstract class AbstractBitmapFieldBuilder extends AbstractFieldBuilder<Bitmap> {
+public abstract class AbstractBitmapFieldBuilder extends AbstractFieldBuilder<Bitmap> implements MessageValueAccessor {
 
     @Override
     protected boolean returnIfNull() {
@@ -50,7 +50,7 @@ public abstract class AbstractBitmapFieldBuilder extends AbstractFieldBuilder<Bi
         list.stream()
                 .filter(definition -> definition.getDomainNo() - offset > 0)
                 .filter(definition -> definition.getDomainNo() - offset <= length * 8)
-                .filter(definition -> MessageHolderUtil.getByName(instance, definition.getName()) != null)
+                .filter(definition -> this.getByName(instance, definition.getName()) != null)
                 .map(FieldDefinition::getDomainNo)
                 .forEach(domainNo -> bytes[(domainNo - offset - 1) / 8] |= (byte) (0x80 >>> ((domainNo - offset - 1) % 8)));
 

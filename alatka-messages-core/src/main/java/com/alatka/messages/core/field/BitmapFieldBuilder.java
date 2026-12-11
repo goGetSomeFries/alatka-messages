@@ -2,7 +2,7 @@ package com.alatka.messages.core.field;
 
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
-import com.alatka.messages.core.holder.MessageHolderUtil;
+import com.alatka.messages.core.holder.MessageValueAccessor;
 
 import java.util.Comparator;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
  * @see AbstractFieldBuilder
  * @see FieldBuilder
  */
-public class BitmapFieldBuilder extends AbstractBitmapFieldBuilder {
+public class BitmapFieldBuilder extends AbstractBitmapFieldBuilder implements MessageValueAccessor {
 
     @Override
     public boolean matched(MessageDefinition messageDefinition, FieldDefinition definition) {
@@ -30,7 +30,7 @@ public class BitmapFieldBuilder extends AbstractBitmapFieldBuilder {
         }
         Integer lastDomainNo = list.stream()
                 .sorted(Comparator.comparing(FieldDefinition::getDomainNo).reversed())
-                .filter(definition -> MessageHolderUtil.getByName(instance, definition.getName()) != null)
+                .filter(definition -> this.getByName(instance, definition.getName()) != null)
                 .map(FieldDefinition::getDomainNo)
                 .findFirst()
                 .orElseThrow(() -> new RuntimeException("bitmap is 0"));

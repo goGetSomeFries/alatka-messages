@@ -2,7 +2,7 @@ package com.alatka.messages.core.domain;
 
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
-import com.alatka.messages.core.holder.MessageHolderUtil;
+import com.alatka.messages.core.holder.MessageValueAccessor;
 import com.alatka.messages.core.support.ExecutionContext;
 import com.alatka.messages.core.util.BytesUtil;
 
@@ -15,7 +15,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @see AbstractDomainParsed
  * @see DomainParsed
  */
-public class PageDomainParsed extends AbstractDomainParsed {
+public class PageDomainParsed extends AbstractDomainParsed implements MessageValueAccessor {
 
     @Override
     public int getOrder() {
@@ -35,7 +35,7 @@ public class PageDomainParsed extends AbstractDomainParsed {
     @Override
     public byte[] unpack(byte[] bytes, FieldDefinition fieldDefinition, AtomicInteger counter) {
         int elementLength = fieldDefinition.getLength();
-        int pageSize = MessageHolderUtil.getByName(ExecutionContext.instance().getMessageHolder(), fieldDefinition.getPageSizeName());
+        int pageSize = this.getByName(ExecutionContext.instance().getMessageHolder(), fieldDefinition.getPageSizeName());
         return BytesUtil.copyOfRange(bytes, counter.get(), counter.addAndGet(elementLength * pageSize));
     }
 
