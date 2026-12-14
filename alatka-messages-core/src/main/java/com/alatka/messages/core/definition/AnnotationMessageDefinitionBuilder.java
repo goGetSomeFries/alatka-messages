@@ -3,7 +3,6 @@ package com.alatka.messages.core.definition;
 import com.alatka.messages.core.annotation.MessageMeta;
 import com.alatka.messages.core.context.FieldDefinition;
 import com.alatka.messages.core.context.MessageDefinition;
-import com.alatka.messages.core.context.MessageDefinitionContext;
 import com.alatka.messages.core.holder.MessageHolder;
 import com.alatka.messages.core.holder.UsageSubdomain;
 import com.alatka.messages.core.util.ClassUtil;
@@ -52,12 +51,12 @@ public abstract class AnnotationMessageDefinitionBuilder<S extends FieldDefiniti
                 Class<?> subdomainClass = ClassUtil.getGenericType(field);
                 Map<String, MessageDefinition> messageDefinitionMap =
                         reflections.getSubTypesOf(subdomainClass).stream()
-                                .map(MessageDefinitionContext.getInstance()::messageDefinition)
+                                .map(this.snapshot::messageDefinition)
                                 .collect(Collectors.toMap(MessageDefinition::getUsage, Function.identity()));
                 fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);
             } else {
                 Class<?> resultClass = List.class.isAssignableFrom(clazz) ? ClassUtil.getGenericType(field) : clazz;
-                MessageDefinition definition = MessageDefinitionContext.getInstance().messageDefinition(resultClass);
+                MessageDefinition definition = this.snapshot.messageDefinition(resultClass);
                 Map<String, MessageDefinition> messageDefinitionMap = new HashMap<>(1);
                 messageDefinitionMap.put(FieldDefinition.SUBFIELD_KEY_DEFAULT, definition);
                 fieldDefinition.setMessageDefinitionMap(messageDefinitionMap);

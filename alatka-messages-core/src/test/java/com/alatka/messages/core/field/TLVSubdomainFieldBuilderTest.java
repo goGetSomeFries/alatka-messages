@@ -21,7 +21,7 @@ public class TLVSubdomainFieldBuilderTest {
 
     @BeforeAll
     public static void beforeAll() {
-        new IsoYamlMessageDefinitionBuilder("").build();
+        new IsoYamlMessageDefinitionBuilder("messages").build();
     }
 
     @Test
