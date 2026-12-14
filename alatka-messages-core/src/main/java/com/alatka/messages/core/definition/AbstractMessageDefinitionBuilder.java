@@ -1,9 +1,6 @@
 package com.alatka.messages.core.definition;
 
-import com.alatka.messages.core.context.ClassAlias;
-import com.alatka.messages.core.context.FieldDefinition;
-import com.alatka.messages.core.context.MessageDefinition;
-import com.alatka.messages.core.context.MessageDefinitionContext;
+import com.alatka.messages.core.context.*;
 import com.alatka.messages.core.util.ClassUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +20,8 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    protected MessageDefinitionSnapshot snapshot;
+
     private final Map<String, Class<?>> classAliasMap;
 
     public AbstractMessageDefinitionBuilder() {
@@ -31,9 +30,21 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
     }
 
     @Override
-    public void build() {
+    public synchronized void build() {
+        MessageDefinitionSnapshot snapshot = this.buildSnapshot();
+        MessageDefinitionContext.getInstance().setSnapshot(snapshot);
+    }
+
+    @Override
+    public synchronized void refresh() {
+        this.build();
+    }
+
+    public MessageDefinitionSnapshot buildSnapshot() {
         this.logger.debug("报文配置类{}开始执行...", this.getClass().getSimpleName());
-        MessageDefinitionContext context = MessageDefinitionContext.getInstance();
+
+        MessageDefinitionSnapshot snapshot = new MessageDefinitionSnapshot();
+        this.snapshot = snapshot;
 
         List<MessageDefinition> messageDefinitions = new ArrayList<>();
         // MessageDefinition -> source 映射
@@ -46,8 +57,8 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
                 .peek(wrapper -> messageDefinitions.add(wrapper.definition))
                 .peek(wrapper -> {
                             if (!this.isTemplate(wrapper.definition)) {
-                                // context 设置 MessageDefinition
-                                context.messageDefinition(wrapper.definition.identity(), wrapper.definition);
+                                // snapshot 设置 MessageDefinition
+                                snapshot.messageDefinition(wrapper.definition.identity(), wrapper.definition);
                             }
                         }
                 ).collect(Collectors.toMap(wrapper -> wrapper.definition, wrapper -> wrapper.object));
@@ -62,7 +73,7 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
                             return list;
                         }));
 
-        // context 设置 List<FieldDefinition>
+        // snapshot 设置 List<FieldDefinition>
         messageDefinitions.stream()
                 .filter(definition -> !isTemplate(definition))
                 .map(definition -> {
@@ -71,15 +82,11 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
                     return new Wrapper<>(definition, fieldDefinitions);
                 })
                 .peek(wrapper -> this.logger.debug("build {}: {}", wrapper.definition, wrapper.object))
-                .forEach(wrapper -> context.fieldDefinitions(wrapper.definition, wrapper.object));
+                .forEach(wrapper -> snapshot.fieldDefinitions(wrapper.definition, wrapper.object));
         this.logger.debug("报文配置类{}执行完成", this.getClass().getSimpleName());
-    }
 
-    @Override
-    public void refresh() {
-        this.build();
+        return snapshot;
     }
-
 
     /**
      * 构造{@link FieldDefinition}集合
@@ -148,7 +155,7 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
                     break;
                 default:
                     List<MessageDefinition> definitions =
-                            MessageDefinitionContext.getInstance().childrenMessageDefinitions(messageDefinition, definition);
+                            this.snapshot.childrenMessageDefinitions(messageDefinition, definition);
                     String className = definitions.isEmpty() ? ClassAlias.MessageHolder.name() : definitions.get(0).getHolder().getName();
                     definition.setClassName(className);
             }

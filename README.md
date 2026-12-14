@@ -23,17 +23,18 @@
 
 ### 项目结构
 
-| 模块                                | 描述                                                              |
-|-------------------------------------|-------------------------------------------------------------------|
-| alatka-messages-core                | 核心模块，包括报文配置解析和执行                                      |
-| alatka-messages-spring-boot-starter | alatka-messages-core模块包装的SpringBoot Starter，支持自动装配       |
-| alatka-messages-admin               | 后台管理模块                                                       |
-| alatka-messages-example             | alatka-messages-admin & alatka-messages-spring-boot-starter 示例  |
+| 模块                                  | 描述                                                             |
+|-------------------------------------|----------------------------------------------------------------|
+| alatka-messages-core                | 核心模块，包括报文配置解析和执行                                               |
+| alatka-messages-spring-boot-starter | alatka-messages-core模块包装的SpringBoot Starter，支持自动装配             |
+| alatka-messages-admin               | 后台管理模块                                                         |
+| alatka-messages-example             | alatka-messages-admin & alatka-messages-spring-boot-starter 示例 |
 
 ### 版本对应关系
 
 | alatka-messages | alatka-dependencies     | alatka                  |
 |-----------------|-------------------------|-------------------------|
+| 3.22.0          | 1.91.0                  | 1.91.0                  |
 | 3.21.0          | 1.90.0                  | 1.90.0                  |
 | 3.20.0          | 1.89.0                  | 1.89.0                  |
 | 3.19.0          | 1.88.0                  | 1.88.0                  |
@@ -82,7 +83,8 @@
 | 0.1.1           | 0.1.1                   | 0.1.1                   |
 | 0.1.0           | 0.1.0                   | 0.1.0                   |
 
-`alatka-messages`、`alatka-dependencies`、`alatka`相关制品已上传至阿里云仓库，如需下载可进行如下配置：[ :point_right: maven引入相关依赖](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
+`alatka-messages`、`alatka-dependencies`、`alatka`
+相关制品已上传至阿里云仓库，如需下载可进行如下配置：[ :point_right: maven引入相关依赖](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
 
 ### [ :point_right: 访问wiki查看更多教程](https://gitee.com/asuka2001/alatka-messages/wikis)
 
@@ -90,9 +92,11 @@
 
 ### [ :point_right: 性能测试情况](https://gitee.com/asuka2001/alatka-messages/wikis/%E5%85%AB%E3%80%81%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95)
 
+### [ :point_right: 版本变更说明](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%B9%9D%E3%80%81%E7%89%88%E6%9C%AC%E5%8F%98%E6%9B%B4%E8%AF%B4%E6%98%8E)
+
 ### github地址
 
-项目同步更新在 github；如有需要， :point_right: [点击我访问](https://github.com/goGetSomeFries/alatka-messages)
+项目同步更新在 github；如有需要，[ :point_right: 点击我访问](https://github.com/goGetSomeFries/alatka-messages)
 
 ### 感谢支持
 
