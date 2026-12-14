@@ -1,2 +1,4 @@
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   com.alatka.messages.AlatkaMessagesAutoConfiguration
+org.springframework.boot.env.EnvironmentPostProcessor=\
+    com.alatka.messages.AlatkaMessagesEnvironmentPostProcessor
