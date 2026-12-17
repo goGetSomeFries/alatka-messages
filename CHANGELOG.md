@@ -1,5 +1,15 @@
 # Changelog
 
+## [v3.23.0 & v3.23.0-jdk17] - 2026-12-17
+
+### Added
+
+- 新增 Github Actions 自动发布功能
+
+### Changed
+
+- 优化 README 内容，并提供英文版本
+
 ## [v3.22.0 & v3.22.0-jdk17] - 2026-12-14
 
 ### Added
@@ -37,6 +47,8 @@
 
 - 回退 `AbstractMessageDefinitionBuilder#refresh()` 中的清理逻辑（移除对上下文的强制 clear()），避免
   `CompositeMessageDefinitionBuilder`热更新过程中出现配置数据覆盖
+
+[v3.23.0 & v3.23.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.22.0-jdk17...v3.23.0-jdk17
 
 [v3.22.0 & v3.22.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.21.0-jdk17...v3.22.0-jdk17
 
