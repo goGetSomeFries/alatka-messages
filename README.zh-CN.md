@@ -5,7 +5,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat&logo=mit&logoColor=white)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-17+-orange?style=flat)]()
-[![Version](https://img.shields.io/badge/version-3.22.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.22.0-jdk17)
+[![Version](https://img.shields.io/badge/version-3.23.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.23.0-jdk17)
 [![Stars](https://img.shields.io/github/stars/goGetSomeFries/alatka-messages?style=flat&logo=github)](https://github.com/goGetSomeFries/alatka-messages/stargazers)
 [![Gitee Stars](https://gitee.com/asuka2001/alatka-messages/badge/star.svg?theme=dark)](https://gitee.com/asuka2001/alatka-messages/stargazers)
 <br>
@@ -39,6 +39,7 @@
 
 | alatka-messages | alatka-dependencies           | alatka                        |
 |-----------------|-------------------------------|-------------------------------|
+| `3.23.0-jdk17`  | `1.92.0-jdk17`                | `1.92.0-jdk17`                |
 | `3.22.0-jdk17`  | `1.91.0-jdk17`                | `1.91.0-jdk17`                |
 | `3.21.0-jdk17`  | `1.90.0-jdk17`                | `1.90.0-jdk17`                |
 | `3.20.0-jdk17`  | `1.89.0-jdk17`                | `1.89.0-jdk17`                |
@@ -81,7 +82,7 @@
     <dependency>
         <groupId>com.alatka.messages</groupId>
         <artifactId>alatka-messages-core</artifactId>
-        <version>3.22.0-jdk17</version>
+        <version>3.23.0-jdk17</version>
     </dependency>
     <!-- Xml 配置方式 -->
     <dependency>
