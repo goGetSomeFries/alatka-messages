@@ -1,0 +1,47 @@
+name: Build And Publish Snapshot
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      ALIYUN_MAVEN_USERNAME: ${{ secrets.ALIYUN_MAVEN_USERNAME }}
+      ALIYUN_MAVEN_PASSWORD: ${{ secrets.ALIYUN_MAVEN_PASSWORD }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          mvn-server-credentials: |
+            github:GITHUB_ACTOR:GITHUB_TOKEN
+            rdc:ALIYUN_MAVEN_USERNAME:ALIYUN_MAVEN_PASSWORD
+          mvn-repositories: github:https://maven.pkg.github.com/goGetSomeFries/alatka:true
+          settings-path: ${{ github.workspace }}
+
+      - name: Validate Snapshot Version
+        run: |
+          VERSION=$(mvn -q help:evaluate -Dexpression=project.version -DforceStdout -s "$GITHUB_WORKSPACE"/settings.xml)
+          if [[ "$VERSION" != *-SNAPSHOT ]]; then
+            echo "::error::Cannot publish a NON-SNAPSHOT version as Snapshot"
+            exit 1
+          fi
+          echo "Publishing snapshot version: $VERSION"
+
+      - name: Test with Maven
+        run: mvn -B test -s "$GITHUB_WORKSPACE"/settings.xml
+
+      - name: Publish to GitHub Packages
+        run: mvn -B deploy -DskipTests -DaltDeploymentRepository=github::https://maven.pkg.github.com/goGetSomeFries/alatka-messages -s "$GITHUB_WORKSPACE"/settings.xml
+
+      - name: Publish to Aliyun Packages
+        run: mvn -B deploy -DskipTests -DaltDeploymentRepository=rdc::https://packages.aliyun.com/maven/repository/2448467-snapshot-ZRLB3r/ -s "$GITHUB_WORKSPACE"/settings.xml
