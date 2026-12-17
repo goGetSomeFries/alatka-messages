@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat&logo=mit&logoColor=white)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-17+-orange?style=flat)]()
-[![Version](https://img.shields.io/badge/version-3.22.0-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.22.0)
+[![Version](https://img.shields.io/badge/version-3.23.0-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.23.0)
 [![Stars](https://img.shields.io/github/stars/goGetSomeFries/alatka-messages?style=flat&logo=github)](https://github.com/goGetSomeFries/alatka-messages/stargazers)
 [![Gitee Stars](https://gitee.com/asuka2001/alatka-messages/badge/star.svg?theme=dark)](https://gitee.com/asuka2001/alatka-messages/stargazers)
 <br>
@@ -41,6 +41,7 @@
 
 | alatka-messages | alatka-dependencies             | alatka                          |
 |-----------------|---------------------------------|---------------------------------|
+| `3.23.0`        | `1.92.0`                        | `1.92.0`                        |
 | `3.22.0`        | `1.91.0`                        | `1.91.0`                        |
 | `3.21.0`        | `1.90.0`                        | `1.90.0`                        |
 | `3.20.0`        | `1.89.0`                        | `1.89.0`                        |
@@ -114,7 +115,7 @@ Artifacts of `alatka-messages`, `alatka-dependencies`, and `alatka` have been up
     <dependency>
         <groupId>com.alatka.messages</groupId>
         <artifactId>alatka-messages-core</artifactId>
-        <version>3.22.0</version>
+        <version>3.23.0</version>
     </dependency>
     <!-- Required for XML configuration -->
     <dependency>
