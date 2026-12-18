@@ -42,7 +42,7 @@ jobs:
         run: mvn -B test  -s "$GITHUB_WORKSPACE"/settings.xml
 
       - name: Publish to GitHub Packages
-        run: mvn -B deploy -DskipTests -DaltDeploymentRepository=github::https://maven.pkg.github.com/goGetSomeFries/alatka-messages -s "$GITHUB_WORKSPACE"/settings.xml
+        run: mvn -B deploy -DskipTests -DaltDeploymentRepository=github::default::https://maven.pkg.github.com/goGetSomeFries/alatka-messages -s "$GITHUB_WORKSPACE"/settings.xml
 
       - name: Publish to Aliyun Packages
-        run: mvn -B deploy -DskipTests -DaltDeploymentRepository=rdc::https://packages.aliyun.com/maven/repository/2448467-release-d4LMO3/ -s "$GITHUB_WORKSPACE"/settings.xml
+        run: mvn -B deploy -DskipTests -DaltDeploymentRepository=rdc::default::https://packages.aliyun.com/maven/repository/2448467-release-d4LMO3/ -s "$GITHUB_WORKSPACE"/settings.xml
