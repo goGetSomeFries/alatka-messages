@@ -5,12 +5,12 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat&logo=mit&logoColor=white)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-17+-orange?style=flat)]()
-[![Version](https://img.shields.io/badge/version-3.23.0-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.23.0)
+[![Version](https://img.shields.io/badge/version-3.24.0-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.24.0)
 [![Stars](https://img.shields.io/github/stars/goGetSomeFries/alatka-messages?style=flat&logo=github)](https://github.com/goGetSomeFries/alatka-messages/stargazers)
 [![Gitee Stars](https://gitee.com/asuka2001/alatka-messages/badge/star.svg?theme=dark)](https://gitee.com/asuka2001/alatka-messages/stargazers)
 <br>
-[![Alatka Messages Release](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml)
-[![Alatka Messages Snapshot](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml)
+[![Publish Release](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml)
+[![Publish Snapshot](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml)
 [![Aliyun Repository](https://img.shields.io/badge/Maven%20Repository-阿里云制品仓库-orange?logo=alibabacloud)](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
 [![GitHub Packages](https://img.shields.io/badge/Maven%20Repository-Github%20Packages-2dba4e?logo=github)](https://github.com/goGetSomeFries?tab=packages&repo_name=alatka-messages)
 
@@ -24,7 +24,7 @@
 - 支持 **YAML**、**XML**、**注解**、**数据库表** 四种报文配置方式
 - **YAML** / **XML** / **数据库表**支持动态配置与热更新
 
-<img src="assets/images/1.zh-CN.png" width=60%>
+<img src="assets/images/main.zh-CN.png" width=60%>
 
 ## 项目结构
 
@@ -37,61 +37,62 @@
 
 ## 版本对应关系
 
-| alatka-messages | alatka-dependencies             | alatka                          |
-|-----------------|---------------------------------|---------------------------------|
-| `3.23.0`        | `1.92.0`                        | `1.92.0`                        |
-| `3.22.0`        | `1.91.0`                        | `1.91.0`                        |
-| `3.21.0`        | `1.90.0`                        | `1.90.0`                        |
-| `3.20.0`        | `1.89.0`                        | `1.89.0`                        |
-| `3.19.0`        | `1.88.0`                        | `1.88.0`                        |
-| `3.18.0`        | `1.87.0`                        | `1.87.0`                        |
-| `3.17.0`        | `1.86.0`                        | `1.86.0`                        |
-| `3.16.0`        | `1.82.0`~`1.85.0`               | `1.82.0`~`1.85.0`               |
-| `3.15.0`        | `1.81.0`                        | `1.81.0`                        |
-| `3.14.0`        | `1.73.0`~`1.80.0`               | `1.73.0`~`1.80.0`               |
-| `3.13.0`        | `1.69.0`~`1.72.0`               | `1.69.0`~`1.72.0`               |
-| `3.12.0`        | `1.68.0`                        | `1.68.0`                        |
-| `3.11.0`        | `1.67.0`                        | `1.67.0`                        |
-| `3.10.0`        | `1.65.0`~`1.66.0`               | `1.65.0`~`1.66.0`               |
-| `3.9.0`         | `1.62.0`~`1.64.0`               | `1.62.0`~`1.64.0`               |
-| `3.8.0`         | `1.60.0`~`1.61.0`               | `1.60.0`~`1.61.0`               |
-| `3.7.1`         | `1.58.0`~`1.59.0`               | `1.58.0`~`1.59.0`               |
-| `3.7.0`         | `1.56.0`~`1.57.0`               | `1.56.0`~`1.57.0`               |
-| `3.6.0`         | `1.55.0`                        | `1.55.0`                        |
-| `3.5.0`         | `1.52.0`~`1.54.0`               | `1.52.0`~`1.54.0`               |
-| `3.4.0`         | `1.47.0`~`1.51.0`               | `1.47.0`~`1.51.0`               |
-| `3.3.0`         | `1.45.0`~`1.46.0`               | `1.45.0`~`1.46.0`               |
-| `3.2.0`         | `1.43.0`~`1.44.0`               | `1.43.0`~`1.44.0`               |
-| `3.1.0`         | `1.42.0`                        | `1.42.0`                        |
-| `3.0.0`         | `1.40.0`~`1.41.0`               | `1.40.0`~`1.41.0`               |
-| `2.6.0`         | `1.39.0`                        | `1.39.0`                        |
-| `2.5.1`         | `1.31.0`~`1.38.0`               | `1.31.0`~`1.38.0`               |
-| `2.5.0`         | `1.29.0`~`1.30.0`               | `1.29.0`~`1.30.0`               |
-| `2.4.0`         | `1.28.0`                        | `1.28.0`                        |
-| `2.3.0`         | `1.26.0`~`1.27.0`               | `1.26.0`~`1.27.0`               |
-| `2.2.0`         | `1.25.0`                        | `1.25.0`                        |
-| `2.1.0`         | `1.18.0`~`1.24.0`               | `1.18.0`~`1.24.0`               |
-| `2.0.0`         | `1.16.0`~`1.17.0`               | `1.16.0`~`1.17.0`               |
-| `1.2.0`         | `1.15.0`                        | `1.15.0`                        |
-| `1.1.0`         | `1.7.0`~`1.14.0`                | `1.7.0`~`1.14.0`                |
-| `1.0.3`         | `1.0.7`~`1.0.8`&`1.1.0`~`1.6.0` | `1.0.7`~`1.0.8`&`1.1.0`~`1.6.0` |
-| `1.0.2`         | `1.0.2`~`1.0.6`                 | `1.0.2`~`1.0.6`                 |
-| `1.0.1`         | `1.0.1`                         | `1.0.1`                         |
-| `1.0.0`         | `1.0.0`                         | `1.0.0`                         |
-| `0.2.3`         | `0.2.3`                         | `0.2.3`                         |
-| `0.2.2`         | `0.2.2`                         | `0.2.2`                         |
-| `0.2.1`         | `0.2.1`                         | `0.2.1`                         |
-| `0.2.0`         | `0.2.0`                         | `0.2.0`                         |
-| `0.1.5`         | `0.1.5`                         | `0.1.5`                         |
-| `0.1.4`         | `0.1.4`                         | `0.1.4`                         |
-| `0.1.3`         | `0.1.3`                         | `0.1.3`                         |
-| `0.1.2`         | `0.1.2`                         | `0.1.2`                         |
-| `0.1.1`         | `0.1.1`                         | `0.1.1`                         |
-| `0.1.0`         | `0.1.0`                         | `0.1.0`                         |
+| alatka-messages | alatka / alatka-dependencies / alatka-admin-common |
+|-----------------|----------------------------------------------------|
+| `3.24.0`        | `2.1.0`                                            |
+| `3.23.0`        | `1.92.0`&`2.0.0`                                   |
+| `3.22.0`        | `1.91.0`                                           |
+| `3.21.0`        | `1.90.0`                                           |
+| `3.20.0`        | `1.89.0`                                           |
+| `3.19.0`        | `1.88.0`                                           |
+| `3.18.0`        | `1.87.0`                                           |
+| `3.17.0`        | `1.86.0`                                           |
+| `3.16.0`        | `1.82.0`~`1.85.0`                                  |
+| `3.15.0`        | `1.81.0`                                           |
+| `3.14.0`        | `1.73.0`~`1.80.0`                                  |
+| `3.13.0`        | `1.69.0`~`1.72.0`                                  |
+| `3.12.0`        | `1.68.0`                                           |
+| `3.11.0`        | `1.67.0`                                           |
+| `3.10.0`        | `1.65.0`~`1.66.0`                                  |
+| `3.9.0`         | `1.62.0`~`1.64.0`                                  |
+| `3.8.0`         | `1.60.0`~`1.61.0`                                  |
+| `3.7.1`         | `1.58.0`~`1.59.0`                                  |
+| `3.7.0`         | `1.56.0`~`1.57.0`                                  |
+| `3.6.0`         | `1.55.0`                                           |
+| `3.5.0`         | `1.52.0`~`1.54.0`                                  |
+| `3.4.0`         | `1.47.0`~`1.51.0`                                  |
+| `3.3.0`         | `1.45.0`~`1.46.0`                                  |
+| `3.2.0`         | `1.43.0`~`1.44.0`                                  |
+| `3.1.0`         | `1.42.0`                                           |
+| `3.0.0`         | `1.40.0`~`1.41.0`                                  |
+| `2.6.0`         | `1.39.0`                                           |
+| `2.5.1`         | `1.31.0`~`1.38.0`                                  |
+| `2.5.0`         | `1.29.0`~`1.30.0`                                  |
+| `2.4.0`         | `1.28.0`                                           |
+| `2.3.0`         | `1.26.0`~`1.27.0`                                  |
+| `2.2.0`         | `1.25.0`                                           |
+| `2.1.0`         | `1.18.0`~`1.24.0`                                  |
+| `2.0.0`         | `1.16.0`~`1.17.0`                                  |
+| `1.2.0`         | `1.15.0`                                           |
+| `1.1.0`         | `1.7.0`~`1.14.0`                                   |
+| `1.0.3`         | `1.0.7`~`1.0.8`&`1.1.0`~`1.6.0`                    |
+| `1.0.2`         | `1.0.2`~`1.0.6`                                    |
+| `1.0.1`         | `1.0.1`                                            |
+| `1.0.0`         | `1.0.0`                                            |
+| `0.2.3`         | `0.2.3`                                            |
+| `0.2.2`         | `0.2.2`                                            |
+| `0.2.1`         | `0.2.1`                                            |
+| `0.2.0`         | `0.2.0`                                            |
+| `0.1.5`         | `0.1.5`                                            |
+| `0.1.4`         | `0.1.4`                                            |
+| `0.1.3`         | `0.1.3`                                            |
+| `0.1.2`         | `0.1.2`                                            |
+| `0.1.1`         | `0.1.1`                                            |
+| `0.1.0`         | `0.1.0`                                            |
 
 ### 制品依赖配置
 
-`alatka-messages`、`alatka-dependencies`、`alatka`相关制品已上传至 **阿里云制品仓库** 和 **Github Packages**，
+`alatka-messages`及`alatka`相关制品已上传至 **阿里云制品仓库** 和 **GitHub Packages**，
 **构建或依赖`alatka-messages`需进行如下配置**：
 [ 👉 Maven 引入相关依赖](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
 
@@ -104,7 +105,7 @@
 
 ## 入门示例
 
-### 1.maven 引入坐标
+### 1. Maven 引入坐标
 
 ```xml
 
@@ -112,7 +113,7 @@
     <dependency>
         <groupId>com.alatka.messages</groupId>
         <artifactId>alatka-messages-core</artifactId>
-        <version>3.23.0</version>
+        <version>3.24.0</version>
     </dependency>
     <!-- Xml 配置方式 -->
     <dependency>
@@ -123,7 +124,7 @@
 </dependencies>
 ```
 
-### 2.报文配置（以 XML 方式为例）
+### 2. 报文配置（以 XML 方式为例）
 
 #### XML 文件内容
 
@@ -174,7 +175,7 @@
 0601.9008.fixed.xml
 ```
 
-### 3.加载配置文件
+### 3. 加载配置文件
 
 ```
 String classpath = "classpath:META-INF/messages"; // 0601.9008.fixed.xml 文件类路径
@@ -182,7 +183,7 @@ MessageDefinitionBuilder messageDefinitionBuilder = new FixedYamlMessageDefiniti
 messageDefinitionBuilder.build();
 ```
 
-### 4.报文打包解包
+### 4. 报文打包解包
 
 ```
 String reqIdentity = "fixed:0601:9008:request";
