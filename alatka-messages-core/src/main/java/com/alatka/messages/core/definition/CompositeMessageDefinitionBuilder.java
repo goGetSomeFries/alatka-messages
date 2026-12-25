@@ -29,6 +29,11 @@ public class CompositeMessageDefinitionBuilder implements MessageDefinitionBuild
         this.build();
     }
 
+    @Override
+    public synchronized void fallback() {
+        MessageDefinitionContext.getInstance().toggle();
+    }
+
     public void addBuilder(AbstractMessageDefinitionBuilder<?, ?> builder) {
         this.builders.add(builder);
     }

@@ -40,6 +40,11 @@ public abstract class AbstractMessageDefinitionBuilder<T, S extends FieldDefinit
         this.build();
     }
 
+    @Override
+    public synchronized void fallback() {
+        MessageDefinitionContext.getInstance().toggle();
+    }
+
     public MessageDefinitionSnapshot buildSnapshot() {
         this.logger.debug("报文配置类{}开始执行...", this.getClass().getSimpleName());
 
