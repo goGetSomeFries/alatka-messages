@@ -1,6 +1,6 @@
 package com.alatka.messages.example.controller;
 
-import com.alatka.messages.admin.model.ResMessage;
+import com.alatka.common.admin.model.ResMessage;
 import com.alatka.messages.core.definition.MessageDefinitionBuilder;
 import com.alatka.messages.core.holder.MessageHolder;
 import com.alatka.messages.core.message.MessageBuilder;

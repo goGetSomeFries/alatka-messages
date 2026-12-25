@@ -8,7 +8,7 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/tom-select/dist/css/tom-select.bootstrap5.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-table/dist/bootstrap-table.min.css}"/>
-    <link rel="stylesheet" th:href="@{/css/alatka-messages-infra.css}">
+    <link rel="stylesheet" th:href="@{/css/alatka-infra.css}">
     <style>
         .no-scrollbar {
             scrollbar-width: none;
@@ -329,8 +329,9 @@
 <script th:src="@{/webjars/bootstrap-table/dist/bootstrap-table.min.js}"></script>
 <script th:src="@{/webjars/bootstrap-table/dist/locale/bootstrap-table-zh-CN.min.js}"></script>
 <script th:src="@{/webjars/tom-select/dist/js/tom-select.complete.min.js}"></script>
-<script th:src="@{/js/alatka-messages-infra.js}"></script>
-<script th:src="@{/js/alatka-messages-table.js}"></script>
+<script th:src="@{/js/alatka-infra.js}"></script>
+<script th:src="@{/js/alatka-table.js}"></script>
+<script th:src="@{/js/alatka-messages.js}"></script>
 <script>
     initEnabledSelect();
     initTypeSelect();
@@ -538,7 +539,7 @@
                     class: 'btn btn-danger me-3'
                 },
                 event: function () {
-                    showDeleteModal('/message/delete');
+                    showDeleteModal('/message/delete', true);
                 }
             }
         }

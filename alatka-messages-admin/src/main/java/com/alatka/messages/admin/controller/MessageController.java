@@ -1,8 +1,8 @@
 package com.alatka.messages.admin.controller;
 
+import com.alatka.common.admin.model.PageResMessage;
+import com.alatka.common.admin.model.ResMessage;
 import com.alatka.messages.admin.entity.MessageDefinition;
-import com.alatka.messages.admin.model.PageResMessage;
-import com.alatka.messages.admin.model.ResMessage;
 import com.alatka.messages.admin.model.message.*;
 import com.alatka.messages.admin.service.MessageService;
 import io.swagger.v3.oas.annotations.Operation;
