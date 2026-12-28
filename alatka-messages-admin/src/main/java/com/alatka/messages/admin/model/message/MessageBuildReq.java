@@ -5,16 +5,16 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import javax.validation.constraints.NotEmpty;
 import java.util.List;
 
-@Schema(description = "报文部署请求实体")
+@Schema(description = "报文构建请求实体")
 public class MessageBuildReq {
 
     @Schema(description = "uri集合", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty
     private List<String> uris;
 
-    @Schema(description = "路径", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "部署/回退", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty
-    private String path;
+    private String type;
 
     public List<String> getUris() {
         return uris;
@@ -24,11 +24,11 @@ public class MessageBuildReq {
         this.uris = uris;
     }
 
-    public String getPath() {
-        return path;
+    public String getType() {
+        return type;
     }
 
-    public void setPath(String path) {
-        this.path = path;
+    public void setType(String type) {
+        this.type = type;
     }
 }
