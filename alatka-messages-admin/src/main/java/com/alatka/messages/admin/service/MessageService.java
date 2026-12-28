@@ -1,5 +1,6 @@
 package com.alatka.messages.admin.service;
 
+import com.alatka.common.admin.model.ResMessage;
 import com.alatka.messages.admin.AutoConfiguration;
 import com.alatka.messages.admin.entity.MessageDefinition;
 import com.alatka.messages.admin.model.message.MessageTestReq;
@@ -45,12 +46,13 @@ public class MessageService {
 
     private DataSource dataSource;
 
-    public Map<String, String> build(List<String> uris, String path) {
+    public Map<String, String> build(List<String> uris, String type) {
         Map<String, String> resultMap = new ConcurrentHashMap<>(uris.size());
 
         CompletableFuture<Void> completableFuture = uris.stream()
                 .map(uri -> uri.startsWith("http://") || uri.startsWith("https://") ? uri : "http://" + uri)
-                .map(uri -> uri.concat(path))
+                .map(uri -> uri.endsWith("/") ? uri : uri.concat("/"))
+                .map(uri -> uri.concat("message/").concat(type))
                 .map(url -> this.doBuild(url, resultMap))
                 .collect(Collectors.collectingAndThen(Collectors.toList(),
                         list -> CompletableFuture.allOf(list.toArray(new CompletableFuture[0]))));
@@ -59,8 +61,17 @@ public class MessageService {
     }
 
     private CompletableFuture<Void> doBuild(String url, Map<String, String> resultMap) {
-        return CompletableFuture.supplyAsync(() -> restTemplate.postForObject(url, null, String.class), taskExecutor)
-                .handleAsync((result, ex) -> "ok".equalsIgnoreCase(result) ? "success" : "fail")
+        return CompletableFuture.supplyAsync(() -> restTemplate.postForObject(url, null, ResMessage.class), taskExecutor)
+                .handleAsync((resMessage, ex) -> {
+                    if (ex != null) {
+                        return ex.getCause() != null ? ex.getCause().getMessage() : ex.getMessage();
+                    }
+                    if (resMessage == null || !resMessage.isSuccess()) {
+                        return resMessage == null ? "null response" : resMessage.getMsg();
+                    }
+                    return "success";
+                })
+                .thenApply(msg -> msg == null ? "unknown error" : msg.length() > 80 ? msg.substring(0, 80) : msg)
                 .thenAccept(result -> resultMap.put(url, result));
     }
 

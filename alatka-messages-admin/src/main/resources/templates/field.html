@@ -8,7 +8,7 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/tom-select/dist/css/tom-select.bootstrap5.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-table/dist/bootstrap-table.min.css}"/>
-    <link rel="stylesheet" th:href="@{/css/alatka-messages-infra.css}">
+    <link rel="stylesheet" th:href="@{/css/alatka-infra.css}">
 </head>
 <body>
 <div class="container mt-4">
@@ -26,7 +26,6 @@
         </div>
         <div class="card-body collapse show" id="cardCollapse">
             <div class="row mb-3">
-                <input type="hidden" id="displayMessageId" name="messageId">
                 <input type="hidden" id="displayCharset" name="charset">
                 <input type="hidden" id="displayRemark" name="remark">
                 <div class="col-md-3 d-flex align-items-center">
@@ -64,6 +63,7 @@
                 </div>
             </div>
             <form id="searchForm" class="row g-3 mt-4">
+                <input type="hidden" id="messageId" name="messageId">
                 <div class="col-md-2">
                     <label for="domainNo" class="form-label">序号</label>
                     <input type="number" class="form-control" id="domainNo" name="domainNo" placeholder="输入序号">
@@ -158,7 +158,7 @@
             </div>
             <div class="modal-body">
                 <form id="editForm">
-                    <input type="hidden" id="editMessageId" name="messageId">
+                    <input type="hidden" id="editMessageId" name="messageId" class="alk-skip-clear">
                     <input type="hidden" id="editId" name="id">
                     <div class="row mb-3">
                         <div class="col-md-2">
@@ -383,8 +383,9 @@
 <script th:src="@{/webjars/bootstrap-table/dist/bootstrap-table.min.js}"></script>
 <script th:src="@{/webjars/bootstrap-table/dist/locale/bootstrap-table-zh-CN.min.js}"></script>
 <script th:src="@{/webjars/tom-select/dist/js/tom-select.complete.min.js}"></script>
-<script th:src="@{/js/alatka-messages-infra.js}"></script>
-<script th:src="@{/js/alatka-messages-table.js}"></script>
+<script th:src="@{/js/alatka-infra.js}"></script>
+<script th:src="@{/js/alatka-table.js}"></script>
+<script th:src="@{/js/alatka-messages.js}"></script>
 <script>
     initEnabledSelect();
     initStatusSelect();
@@ -394,14 +395,21 @@
     initSubdomainTypeSelect();
     initParseTypeSelect();
     initLenParseTypeSelect();
+    preLoad();
     initTable();
     initDisplay();
+
+    function preLoad() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const messageId = urlParams.get('messageId');
+        $("#messageId").val(messageId);
+        $("#editMessageId").val(messageId);
+    }
 
     function initDisplay() {
         const urlParams = new URLSearchParams(window.location.search);
         const messageId = urlParams.get('messageId');
         httpClient(`/message/query?id=${messageId}`, 'GET', null, function (data) {
-            $('#displayMessageId').val(data.id);
             $('#displayType').val(data.type);
             $('#displayGroup').val(data.group);
             $('#displayCode').val(data.code);
@@ -902,7 +910,7 @@
                     class: 'btn btn-danger me-3'
                 },
                 event: function () {
-                    showDeleteModal('/field/delete');
+                    showDeleteModal('/field/delete', true);
                 }
             }
         }
