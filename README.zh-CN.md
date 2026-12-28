@@ -5,12 +5,12 @@
 
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat&logo=mit&logoColor=white)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-17+-orange?style=flat)]()
-[![Version](https://img.shields.io/badge/version-3.23.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.23.0-jdk17)
+[![Version](https://img.shields.io/badge/version-3.24.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.24.0-jdk17)
 [![Stars](https://img.shields.io/github/stars/goGetSomeFries/alatka-messages?style=flat&logo=github)](https://github.com/goGetSomeFries/alatka-messages/stargazers)
 [![Gitee Stars](https://gitee.com/asuka2001/alatka-messages/badge/star.svg?theme=dark)](https://gitee.com/asuka2001/alatka-messages/stargazers)
 <br>
-[![Alatka Messages Release](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml)
-[![Alatka Messages Snapshot](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml)
+[![Publish Release](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml)
+[![Publish Snapshot](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml)
 [![Aliyun Repository](https://img.shields.io/badge/Maven%20Repository-阿里云制品仓库-orange?logo=alibabacloud)](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
 [![GitHub Packages](https://img.shields.io/badge/Maven%20Repository-Github%20Packages-2dba4e?logo=github)](https://github.com/goGetSomeFries?tab=packages&repo_name=alatka-messages)
 
@@ -24,7 +24,7 @@
 - 支持 **YAML**、**XML**、**注解**、**数据库表** 四种报文配置方式
 - **YAML** / **XML** / **数据库表**支持动态配置与热更新
 
-<img src="assets/images/1.zh-CN.png" width=60%>
+<img src="assets/images/main.zh-CN.png" width=60%>
 
 ## 项目结构
 
@@ -37,31 +37,32 @@
 
 ## 版本对应关系
 
-| alatka-messages | alatka-dependencies           | alatka                        |
-|-----------------|-------------------------------|-------------------------------|
-| `3.23.0-jdk17`  | `1.92.0-jdk17`                | `1.92.0-jdk17`                |
-| `3.22.0-jdk17`  | `1.91.0-jdk17`                | `1.91.0-jdk17`                |
-| `3.21.0-jdk17`  | `1.90.0-jdk17`                | `1.90.0-jdk17`                |
-| `3.20.0-jdk17`  | `1.89.0-jdk17`                | `1.89.0-jdk17`                |
-| `3.19.0-jdk17`  | `1.88.0-jdk17`                | `1.88.0-jdk17`                |
-| `3.18.0-jdk17`  | `1.87.0-jdk17`                | `1.87.0-jdk17`                |
-| `3.17.0-jdk17`  | `1.86.0-jdk17`                | `1.86.0-jdk17`                |
-| `3.16.0-jdk17`  | `1.82.0-jdk17`~`1.85.0-jdk17` | `1.82.0-jdk17`~`1.85.0-jdk17` |
-| `3.15.0-jdk17`  | `1.81.0-jdk17`                | `1.81.0-jdk17`                |
-| `3.14.0-jdk17`  | `1.73.0-jdk17`~`1.80.0-jdk17` | `1.73.0-jdk17`~`1.80.0-jdk17` |
-| `3.13.0-jdk17`  | `1.69.0-jdk17`~`1.72.0-jdk17` | `1.69.0-jdk17`~`1.72.0-jdk17` |
-| `3.12.0-jdk17`  | `1.68.0-jdk17`                | `1.68.0-jdk17`                |
-| `3.11.0-jdk17`  | `1.67.0-jdk17`                | `1.67.0-jdk17`                |
-| `3.10.0-jdk17`  | `1.65.0-jdk17`~`1.66.0-jdk17` | `1.65.0-jdk17`~`1.66.0-jdk17` |
-| `3.9.0-jdk17`   | `1.62.0-jdk17`~`1.64.0-jdk17` | `1.62.0-jdk17`~`1.64.0-jdk17` |
-| `3.8.0-jdk17`   | `1.60.0-jdk17`~`1.61.0-jdk17` | `1.60.0-jdk17`~`1.61.0-jdk17` |
-| `3.7.1-jdk17`   | `1.58.0-jdk17`~`1.59.0-jdk17` | `1.58.0-jdk17`~`1.59.0-jdk17` |
-| `3.7.0-jdk17`   | `1.56.0-jdk17`~`1.57.0-jdk17` | `1.56.0-jdk17`~`1.57.0-jdk17` |
-| `3.6.0-jdk17`   | `1.55.0-jdk17`                | `1.55.0-jdk17`                |
+| alatka-messages | alatka / alatka-dependencies / alatka-admin-common |
+|-----------------|----------------------------------------------------|
+| `3.24.0-jdk17`  | `2.1.0-jdk17`                                      |
+| `3.23.0-jdk17`  | `1.92.0-jdk17`&`2.0.0-jdk17`                       |
+| `3.22.0-jdk17`  | `1.91.0-jdk17`                                     |
+| `3.21.0-jdk17`  | `1.90.0-jdk17`                                     |
+| `3.20.0-jdk17`  | `1.89.0-jdk17`                                     |
+| `3.19.0-jdk17`  | `1.88.0-jdk17`                                     |
+| `3.18.0-jdk17`  | `1.87.0-jdk17`                                     |
+| `3.17.0-jdk17`  | `1.86.0-jdk17`                                     |
+| `3.16.0-jdk17`  | `1.82.0-jdk17`~`1.85.0-jdk17`                      |
+| `3.15.0-jdk17`  | `1.81.0-jdk17`                                     |
+| `3.14.0-jdk17`  | `1.73.0-jdk17`~`1.80.0-jdk17`                      |
+| `3.13.0-jdk17`  | `1.69.0-jdk17`~`1.72.0-jdk17`                      |
+| `3.12.0-jdk17`  | `1.68.0-jdk17`                                     |
+| `3.11.0-jdk17`  | `1.67.0-jdk17`                                     |
+| `3.10.0-jdk17`  | `1.65.0-jdk17`~`1.66.0-jdk17`                      |
+| `3.9.0-jdk17`   | `1.62.0-jdk17`~`1.64.0-jdk17`                      |
+| `3.8.0-jdk17`   | `1.60.0-jdk17`~`1.61.0-jdk17`                      |
+| `3.7.1-jdk17`   | `1.58.0-jdk17`~`1.59.0-jdk17`                      |
+| `3.7.0-jdk17`   | `1.56.0-jdk17`~`1.57.0-jdk17`                      |
+| `3.6.0-jdk17`   | `1.55.0-jdk17`                                     |
 
 ### 制品依赖配置
 
-`alatka-messages`、`alatka-dependencies`、`alatka`相关制品已上传至 **阿里云制品仓库** 和 **Github Packages**，
+`alatka-messages`及`alatka`相关制品已上传至 **阿里云制品仓库** 和 **GitHub Packages**，
 **构建或依赖`alatka-messages`需进行如下配置**：
 [ 👉 Maven 引入相关依赖](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
 
@@ -74,7 +75,7 @@
 
 ## 入门示例
 
-### 1.maven 引入坐标
+### 1. Maven 引入坐标
 
 ```xml
 
@@ -82,7 +83,7 @@
     <dependency>
         <groupId>com.alatka.messages</groupId>
         <artifactId>alatka-messages-core</artifactId>
-        <version>3.23.0-jdk17</version>
+        <version>3.24.0-jdk17</version>
     </dependency>
     <!-- Xml 配置方式 -->
     <dependency>
@@ -93,7 +94,7 @@
 </dependencies>
 ```
 
-### 2.报文配置（以 XML 方式为例）
+### 2. 报文配置（以 XML 方式为例）
 
 #### XML 文件内容
 
@@ -144,7 +145,7 @@
 0601.9008.fixed.xml
 ```
 
-### 3.加载配置文件
+### 3. 加载配置文件
 
 ```
 String classpath = "classpath:META-INF/messages"; // 0601.9008.fixed.xml 文件类路径
@@ -152,7 +153,7 @@ MessageDefinitionBuilder messageDefinitionBuilder = new FixedYamlMessageDefiniti
 messageDefinitionBuilder.build();
 ```
 
-### 4.报文打包解包
+### 4. 报文打包解包
 
 ```
 String reqIdentity = "fixed:0601:9008:request";

@@ -1,4 +1,4 @@
-name: Build And Publish Snapshot
+name: Publish Snapshot
 
 on:
   workflow_dispatch:

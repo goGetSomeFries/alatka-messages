@@ -22,4 +22,9 @@ public interface MessageDefinitionBuilder {
      */
     void refresh();
 
+    /**
+     * 回退上一版本
+     */
+    void fallback();
+
 }

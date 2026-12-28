@@ -1,8 +1,8 @@
 package com.alatka.messages.admin.controller;
 
+import com.alatka.common.admin.model.PageResMessage;
+import com.alatka.common.admin.model.ResMessage;
 import com.alatka.messages.admin.entity.MessageDefinition;
-import com.alatka.messages.admin.model.PageResMessage;
-import com.alatka.messages.admin.model.ResMessage;
 import com.alatka.messages.admin.model.message.*;
 import com.alatka.messages.admin.service.MessageService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -33,10 +33,10 @@ public class MessageController {
         return ResMessage.success(messageService.localTest(req));
     }
 
-    @Operation(summary = "部署报文")
+    @Operation(summary = "构建报文")
     @PostMapping("/build")
     public ResMessage<Map<String, String>> build(@Valid @RequestBody MessageBuildReq req) {
-        return ResMessage.success(messageService.build(req.getUris(), req.getPath()));
+        return ResMessage.success(messageService.build(req.getUris(), req.getType()));
     }
 
     @Operation(summary = "创建报文")

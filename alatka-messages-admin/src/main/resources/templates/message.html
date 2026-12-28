@@ -8,7 +8,7 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/tom-select/dist/css/tom-select.bootstrap5.min.css}"/>
     <link rel="stylesheet" th:href="@{/webjars/bootstrap-table/dist/bootstrap-table.min.css}"/>
-    <link rel="stylesheet" th:href="@{/css/alatka-messages-infra.css}">
+    <link rel="stylesheet" th:href="@{/css/alatka-infra.css}">
     <style>
         .no-scrollbar {
             scrollbar-width: none;
@@ -207,16 +207,6 @@
                 <form id="buildForm">
                     <div class="row">
                         <div class="col-md-12 mb-3">
-                            <label for="buildPath" class="form-label">路径</label>
-                            <input type="text" class="form-control" id="buildPath" name="path"
-                                   aria-describedby="pathDesc" required>
-                            <div id="pathDesc" class="form-text">
-                                例如：/deploy 或 /fallback 或 /message/build
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 mb-3">
                             <label for="buildUris" class="form-label">uris</label>
                             <textarea class="form-control" rows="3" id="buildUris" name="uris"
                                       aria-describedby="buildUrisDesc" required></textarea>
@@ -329,8 +319,9 @@
 <script th:src="@{/webjars/bootstrap-table/dist/bootstrap-table.min.js}"></script>
 <script th:src="@{/webjars/bootstrap-table/dist/locale/bootstrap-table-zh-CN.min.js}"></script>
 <script th:src="@{/webjars/tom-select/dist/js/tom-select.complete.min.js}"></script>
-<script th:src="@{/js/alatka-messages-infra.js}"></script>
-<script th:src="@{/js/alatka-messages-table.js}"></script>
+<script th:src="@{/js/alatka-infra.js}"></script>
+<script th:src="@{/js/alatka-table.js}"></script>
+<script th:src="@{/js/alatka-messages.js}"></script>
 <script>
     initEnabledSelect();
     initTypeSelect();
@@ -346,7 +337,6 @@
     }
 
     function showBuildModal(url, type) {
-        $('#buildPath').val('');
         $('#buildUris').val('');
 
         const $buildModal = $('#buildModal');
@@ -361,7 +351,7 @@
                 event.stopPropagation();
                 $buildForm.addClass('was-validated');
             } else {
-                formData['path'] = $('#buildPath').val();
+                formData['type'] = type;
                 formData['uris'] = $('#buildUris').val().split(",").map(item => item.trim());
                 httpClient(url, 'POST', formData, function (data) {
                     showSuccessToast(JSON.stringify(data, null, 2));
@@ -538,7 +528,7 @@
                     class: 'btn btn-danger me-3'
                 },
                 event: function () {
-                    showDeleteModal('/message/delete');
+                    showDeleteModal('/message/delete', true);
                 }
             }
         }
