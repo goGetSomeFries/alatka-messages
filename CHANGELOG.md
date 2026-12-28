@@ -1,6 +1,32 @@
 # Changelog
 
-## [v3.23.0 & v3.23.0-jdk17] - 2026-12-17
+## [v3.24.0-jdk17] - 2026-12-28
+
+### Added
+
+- **版本回退功能**：新增 `MessageDefinitionBuilder#fallback()`，按报文构建次序内部维护两套版本，多次调用可在两个版本间来回切换
+- **alatka-messages-spring-boot-starter** 新增报文 部署/回退 接口（`/message/deploy`、`/message/fallback`），可通过
+  `alatka.messages.controller.enabled=false` 关闭
+- **alatka-messages-admin** 模块增加 favicon.ico
+
+### Changed
+
+- **alatka-messages-admin** 模块公共功能（异常处理、前端基础设施等）迁移至 **alatka-admin-common** 模块，并引入其 POM 依赖
+- **BREAKING:** **alatka-messages-admin** 模块远程调用报文部署接口规范变更
+    - **迁移说明**：请改用 **alatka-messages-spring-boot-starter** 提供的部署/回退接口；如无需暴露该接口，可通过配置关闭
+
+### Security
+
+- **alatka-messages-admin** 部署与回退功能移除「路径」参数，不再支持用户自定义路径输入，降低安全风险
+  ![message.html 回退功能](assets/images/v3_24_0/1.png)
+
+### Fixed
+
+- 修复 **alatka-messages-admin** `message.html` 页面回退功能实现
+
+[v3.24.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.23.0-jdk17...v3.24.0-jdk17
+
+## [v3.23.0-jdk17] - 2026-12-17
 
 ### Added
 
@@ -10,7 +36,9 @@
 
 - 优化 README 内容，并提供英文版本
 
-## [v3.22.0 & v3.22.0-jdk17] - 2026-12-14
+[v3.23.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.22.0-jdk17...v3.23.0-jdk17
+
+## [v3.22.0-jdk17] - 2026-12-14
 
 ### Added
 
@@ -36,7 +64,9 @@
 
 - 若干单元测试类加载报文配置路径问题修复
 
-## [v3.21.0 & v3.21.0-jdk17] - 2026-12-08
+[v3.22.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.21.0-jdk17...v3.22.0-jdk17
+
+## [v3.21.0-jdk17] - 2026-12-08
 
 ### Fixed
 
@@ -48,8 +78,4 @@
 - 回退 `AbstractMessageDefinitionBuilder#refresh()` 中的清理逻辑（移除对上下文的强制 clear()），避免
   `CompositeMessageDefinitionBuilder`热更新过程中出现配置数据覆盖
 
-[v3.23.0 & v3.23.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.22.0-jdk17...v3.23.0-jdk17
-
-[v3.22.0 & v3.22.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.21.0-jdk17...v3.22.0-jdk17
-
-[v3.21.0 & v3.21.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.20.0-jdk17...v3.21.0-jdk17
+[v3.21.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.20.0-jdk17...v3.21.0-jdk17

@@ -1,6 +1,6 @@
 package com.alatka.messages.admin.model.message;
 
-import com.alatka.messages.admin.model.PageReqMessage;
+import com.alatka.common.admin.model.PageReqMessage;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "报文分页请求实体")

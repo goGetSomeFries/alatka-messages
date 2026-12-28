@@ -1,5 +1,6 @@
 package com.alatka.messages;
 
+import com.alatka.messages.controller.MessageController;
 import com.alatka.messages.core.definition.*;
 import com.alatka.messages.core.domain.DomainParsed;
 import com.alatka.messages.core.domain.DomainParsedFactory;
@@ -108,6 +109,12 @@ public class AlatkaMessagesAutoConfiguration implements ApplicationContextAware 
                 builder.addBuilder(new FixedDatabaseMessageDefinitionBuilder(dataSource));
         }
         return builder;
+    }
+
+    @Bean("messageUnitController")
+    @ConditionalOnProperty(value = "alatka.messages.controller.enabled", havingValue = "true", matchIfMissing = true)
+    public MessageController messageController() {
+        return new MessageController();
     }
 
     @Override

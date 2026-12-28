@@ -1,8 +1,8 @@
 package com.alatka.messages.admin.controller;
 
+import com.alatka.common.admin.model.PageResMessage;
+import com.alatka.common.admin.model.ResMessage;
 import com.alatka.messages.admin.entity.FieldDefinition;
-import com.alatka.messages.admin.model.PageResMessage;
-import com.alatka.messages.admin.model.ResMessage;
 import com.alatka.messages.admin.model.field.FieldPageReq;
 import com.alatka.messages.admin.model.field.FieldReq;
 import com.alatka.messages.admin.model.field.FieldRes;

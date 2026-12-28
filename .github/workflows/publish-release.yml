@@ -1,4 +1,4 @@
-name: Build And Publish Release
+name: Publish Release
 
 on:
   release:
