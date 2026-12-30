@@ -3,16 +3,17 @@
 > **固定格式** / **ISO 8583** 报文解析工具，支持 **Visa**、**万事达**、**Jcb**、**美运**、**银联**、**连通**、**网联**
 > 等卡组织报文规范，支持子域嵌套解析、Java 类型映射、热更新。
 
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat&logo=mit&logoColor=white)](LICENSE)
 [![JDK](https://img.shields.io/badge/JDK-17+-orange?style=flat)]()
-[![Version](https://img.shields.io/badge/version-3.24.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.24.0-jdk17)
+[![Version](https://img.shields.io/badge/version-3.25.0--jdk17-brightgreen?style=flat)](https://github.com/goGetSomeFries/alatka-messages/releases/tag/v3.25.0-jdk17)
 [![Stars](https://img.shields.io/github/stars/goGetSomeFries/alatka-messages?style=flat&logo=github)](https://github.com/goGetSomeFries/alatka-messages/stargazers)
 [![Gitee Stars](https://gitee.com/asuka2001/alatka-messages/badge/star.svg?theme=dark)](https://gitee.com/asuka2001/alatka-messages/stargazers)
+[![Aliyun Packages](https://img.shields.io/badge/Maven%20Repo-阿里云制品仓库-orange?logo=alibabacloud)](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
+[![GitHub Packages](https://img.shields.io/badge/Maven%20Repo-Github%20Packages-2dba4e?logo=github)](https://github.com/goGetSomeFries?tab=packages&repo_name=alatka-messages)
 <br>
+[![codecov](https://codecov.io/gh/goGetSomeFries/alatka-messages/graph/badge.svg?token=NMVSLIKMJV)](https://codecov.io/gh/goGetSomeFries/alatka-messages)
+[![Test Coverage](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/test-coverage.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/test-coverage.yml)
 [![Publish Release](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-release.yml)
 [![Publish Snapshot](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml/badge.svg)](https://github.com/goGetSomeFries/alatka-messages/actions/workflows/publish-snapshot.yml)
-[![Aliyun Repository](https://img.shields.io/badge/Maven%20Repository-阿里云制品仓库-orange?logo=alibabacloud)](https://gitee.com/asuka2001/alatka-messages/wikis/%E4%BA%94%E3%80%81%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/9.maven%E5%BC%95%E5%85%A5%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96)
-[![GitHub Packages](https://img.shields.io/badge/Maven%20Repository-Github%20Packages-2dba4e?logo=github)](https://github.com/goGetSomeFries?tab=packages&repo_name=alatka-messages)
 
 ## 功能特性
 
@@ -39,6 +40,7 @@
 
 | alatka-messages | alatka / alatka-dependencies / alatka-admin-common |
 |-----------------|----------------------------------------------------|
+| `3.25.0-jdk17`  | `2.2.0-jdk17`                                      |
 | `3.24.0-jdk17`  | `2.1.0-jdk17`                                      |
 | `3.23.0-jdk17`  | `1.92.0-jdk17`&`2.0.0-jdk17`                       |
 | `3.22.0-jdk17`  | `1.91.0-jdk17`                                     |
@@ -83,7 +85,7 @@
     <dependency>
         <groupId>com.alatka.messages</groupId>
         <artifactId>alatka-messages-core</artifactId>
-        <version>3.24.0-jdk17</version>
+        <version>3.25.0-jdk17</version>
     </dependency>
     <!-- Xml 配置方式 -->
     <dependency>
