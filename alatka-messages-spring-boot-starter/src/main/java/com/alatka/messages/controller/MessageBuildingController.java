@@ -9,20 +9,20 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@Tag(name = "报文")
+@Tag(name = "报文构建")
 @RestController
 @RequestMapping("/message")
-public class MessageController {
+public class MessageBuildingController {
 
     private MessageDefinitionBuilder messageDefinitionBuilder;
 
-    @Operation(summary = "部署报文")
+    @Operation(summary = "部署")
     @PostMapping("/deploy")
-    public ResMessage<Void> build() {
+    public ResMessage<Void> deploy() {
         return ResMessage.success(() -> messageDefinitionBuilder.refresh());
     }
 
-    @Operation(summary = "回退报文")
+    @Operation(summary = "回退")
     @PostMapping("/fallback")
     public ResMessage<Void> fallback() {
         return ResMessage.success(() -> messageDefinitionBuilder.fallback());
