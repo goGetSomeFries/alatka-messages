@@ -1,6 +1,6 @@
 package com.alatka.messages.admin.service;
 
-import com.alatka.common.admin.model.ResMessage;
+import com.alatka.common.admin.toolkit.RemoteNodeClient;
 import com.alatka.messages.admin.AutoConfiguration;
 import com.alatka.messages.admin.entity.MessageDefinition;
 import com.alatka.messages.admin.model.message.MessageTestReq;
@@ -15,30 +15,24 @@ import com.alatka.messages.core.util.JsonUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.task.TaskExecutor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.client.RestTemplate;
 
 import javax.persistence.criteria.Predicate;
 import javax.sql.DataSource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Service
 @Transactional
 public class MessageService {
 
-    private RestTemplate restTemplate;
-
-    private TaskExecutor taskExecutor;
+    private RemoteNodeClient remoteNodeClient;
 
     private FieldService fieldService;
 
@@ -47,32 +41,7 @@ public class MessageService {
     private DataSource dataSource;
 
     public Map<String, String> build(List<String> uris, String type) {
-        Map<String, String> resultMap = new ConcurrentHashMap<>(uris.size());
-
-        CompletableFuture<Void> completableFuture = uris.stream()
-                .map(uri -> uri.startsWith("http://") || uri.startsWith("https://") ? uri : "http://" + uri)
-                .map(uri -> uri.endsWith("/") ? uri : uri.concat("/"))
-                .map(uri -> uri.concat("message/").concat(type))
-                .map(url -> this.doBuild(url, resultMap))
-                .collect(Collectors.collectingAndThen(Collectors.toList(),
-                        list -> CompletableFuture.allOf(list.toArray(new CompletableFuture[0]))));
-        completableFuture.join();
-        return resultMap;
-    }
-
-    private CompletableFuture<Void> doBuild(String url, Map<String, String> resultMap) {
-        return CompletableFuture.supplyAsync(() -> restTemplate.postForObject(url, null, ResMessage.class), taskExecutor)
-                .handleAsync((resMessage, ex) -> {
-                    if (ex != null) {
-                        return ex.getCause() != null ? ex.getCause().getMessage() : ex.getMessage();
-                    }
-                    if (resMessage == null || !resMessage.isSuccess()) {
-                        return resMessage == null ? "null response" : resMessage.getMsg();
-                    }
-                    return "success";
-                })
-                .thenApply(msg -> msg == null ? "unknown error" : msg.length() > 80 ? msg.substring(0, 80) : msg)
-                .thenAccept(result -> resultMap.put(url, result));
+        return remoteNodeClient.execute(uris, "/message/" + type, null);
     }
 
     public String localTest(MessageTestReq req) {
@@ -217,15 +186,9 @@ public class MessageService {
     }
 
     @Autowired
-    @Qualifier(AutoConfiguration.REST_TEMPLATE_NAME)
-    public void setRestTemplate(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
-    }
-
-    @Autowired
-    @Qualifier(AutoConfiguration.TASK_EXECUTOR_NAME)
-    public void setTaskExecutor(TaskExecutor taskExecutor) {
-        this.taskExecutor = taskExecutor;
+    @Qualifier(AutoConfiguration.REMOTE_NODE_CLIENT_NAME)
+    public void setRemoteNodeClient(RemoteNodeClient remoteNodeClient) {
+        this.remoteNodeClient = remoteNodeClient;
     }
 
     @Autowired

@@ -1,0 +1,50 @@
+name: Test Coverage
+
+on:
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    env:
+      ALIYUN_MAVEN_USERNAME: ${{ secrets.ALIYUN_MAVEN_USERNAME }}
+      ALIYUN_MAVEN_PASSWORD: ${{ secrets.ALIYUN_MAVEN_PASSWORD }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v6
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+          mvn-server-credentials: |
+            github:GITHUB_ACTOR:GITHUB_TOKEN
+            rdc:ALIYUN_MAVEN_USERNAME:ALIYUN_MAVEN_PASSWORD
+          mvn-repositories: github:https://maven.pkg.github.com/goGetSomeFries/alatka:true
+          settings-path: ${{ github.workspace }}
+
+      - name: Run Tests with Coverage
+        run: mvn clean test -B -pl alatka-messages-core -s "$GITHUB_WORKSPACE"/settings.xml
+
+      - name: Upload Coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: alatka-messages-core/target/site/jacoco/jacoco.xml
+          flags: unittests
+          token: ${{ secrets.CODECOV_TOKEN }}
+          name: alatka-messages-core
+          fail_ci_if_error: false
+
+      - name: Upload HTML Report as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-html-report
+          path: alatka-messages-core/target/site/jacoco/
+          retention-days: 7
