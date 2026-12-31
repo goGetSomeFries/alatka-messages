@@ -1,5 +1,19 @@
 # Changelog
 
+## [v3.25.0-jdk17] - 2026-12-31
+
+### Changed
+
+- **alatka-rule-spring-boot-starter** 报文「部署」/「回退」接口，需依赖 **alatka-admin-common**（已设为 optional），
+  并配置`alatka.rule.controller.enabled=true`（默认开启）后生效
+- **alatka-messages-admin** HTTP 客户端功能重构到 **alatka-admin-common** 模块
+
+### Build
+
+- 新增 GitHub Actions 单元测试覆盖率 Workflow，集成 JaCoCo 和 Codecov
+
+[v3.25.0-jdk17]: https://gitee.com/asuka2001/alatka-messages/compare/v3.24.0-jdk17...v3.25.0-jdk17
+
 ## [v3.24.0-jdk17] - 2026-12-28
 
 ### Added
