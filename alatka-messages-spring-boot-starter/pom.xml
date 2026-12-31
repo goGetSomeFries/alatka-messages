@@ -19,22 +19,16 @@
             <groupId>com.alatka.messages</groupId>
             <artifactId>alatka-messages-core</artifactId>
         </dependency>
+        <!-- Controller 为可选功能 -->
         <dependency>
             <groupId>com.alatka</groupId>
             <artifactId>alatka-admin-common</artifactId>
+            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-configuration-processor</artifactId>
             <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
         </dependency>
     </dependencies>
 </project>

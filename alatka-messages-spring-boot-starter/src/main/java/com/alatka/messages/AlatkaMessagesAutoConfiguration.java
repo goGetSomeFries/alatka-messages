@@ -1,6 +1,6 @@
 package com.alatka.messages;
 
-import com.alatka.messages.controller.MessageController;
+import com.alatka.messages.controller.MessageBuildingController;
 import com.alatka.messages.core.definition.*;
 import com.alatka.messages.core.domain.DomainParsed;
 import com.alatka.messages.core.domain.DomainParsedFactory;
@@ -9,6 +9,7 @@ import com.alatka.messages.core.domain.processor.DomainPostProcessorFactory;
 import com.alatka.messages.core.field.FieldBuilder;
 import com.alatka.messages.core.field.FieldBuilderFactory;
 import com.alatka.messages.definition.SpringMessageDefinitionBuilder;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -111,16 +112,21 @@ public class AlatkaMessagesAutoConfiguration implements ApplicationContextAware 
         return builder;
     }
 
-    @Bean("messageUnitController")
-    @ConditionalOnProperty(value = "alatka.messages.controller.enabled", havingValue = "true", matchIfMissing = true)
-    public MessageController messageController() {
-        return new MessageController();
-    }
-
     @Override
     public void setApplicationContext(ApplicationContext applicationContext) {
         applicationContext.getBeansOfType(DomainParsed.class).values().forEach(DomainParsedFactory::init);
         applicationContext.getBeansOfType(FieldBuilder.class).values().forEach(FieldBuilderFactory::init);
         applicationContext.getBeansOfType(DomainPostProcessor.class).values().forEach(DomainPostProcessorFactory::init);
+    }
+
+    @Configuration
+    @ConditionalOnClass(name = "com.alatka.common.admin.model.ResMessage")
+    @ConditionalOnProperty(value = "alatka.messages.controller.enabled", havingValue = "true", matchIfMissing = true)
+    public static class ControllerAutoConfiguration {
+
+        @Bean
+        public MessageBuildingController messageBuildingController() {
+            return new MessageBuildingController();
+        }
     }
 }
